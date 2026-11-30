@@ -396,3 +396,140 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script src="https://tcbconnect.com/widget.js" data-livechat-key="wk_485cf856a40d" async></script>
+
+<!-- Google tag (gtag.js) - Delayed 1.5s after page load for performance -->
+<script>
+  (function () {
+    var gtmId = 'G-F7PVYHGEW8';
+    var delayMs = 1500;
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+
+    // Delay tag injection until 1.5s after page load to balance speed and tracking
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gtmId;
+        document.head.appendChild(s);
+
+        gtag('js', new Date());
+        gtag('config', gtmId);
+      }, delayMs);
+    });
+
+    function enableTopContactScrollBehavior() {
+      var header = document.querySelector('.sticky-header');
+      if (!header) return;
+
+      var isDesktop = window.matchMedia('(min-width: 768px)');
+      var lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var isHidden = false;
+      var ticking = false;
+      var upAccumulator = 0;
+      var downAccumulator = 0;
+      var showCooldownUntil = 0;
+      var waitForDownwardGesture = false;
+
+      function showTopBar() {
+        if (!isHidden && !header.classList.contains('top-contact-hidden')) return;
+        header.classList.remove('top-contact-hidden');
+        isHidden = false;
+        upAccumulator = 0;
+        downAccumulator = 0;
+        waitForDownwardGesture = true;
+        showCooldownUntil = Date.now() + 360;
+      }
+
+      function hideTopBar() {
+        if (Date.now() < showCooldownUntil || isHidden) return;
+        header.classList.add('top-contact-hidden');
+        isHidden = true;
+        upAccumulator = 0;
+        downAccumulator = 0;
+      }
+
+      function updateHeaderState() {
+        if (!isDesktop.matches) {
+          showTopBar();
+          ticking = false;
+          return;
+        }
+
+        var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (currentScrollY < 0) currentScrollY = 0;
+
+        var delta = currentScrollY - lastScrollY;
+
+        if (currentScrollY <= 45) {
+          showTopBar();
+          upAccumulator = 0;
+          downAccumulator = 0;
+          lastScrollY = currentScrollY;
+          ticking = false;
+          return;
+        }
+
+        if (delta > 0 && !waitForDownwardGesture) {
+          downAccumulator += delta;
+          upAccumulator = 0;
+
+          if (downAccumulator >= 36 && currentScrollY > 70) {
+            hideTopBar();
+          }
+        } else if (delta < 0) {
+          upAccumulator += Math.abs(delta);
+          downAccumulator = 0;
+
+          if (upAccumulator >= 1) showTopBar();
+        }
+
+        lastScrollY = currentScrollY;
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeaderState);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      window.addEventListener('wheel', function (event) {
+        if (!isDesktop.matches) return;
+
+        if (event.deltaY < 0) {
+          showTopBar();
+          return;
+        }
+
+        if (event.deltaY > 0) {
+          waitForDownwardGesture = false;
+          downAccumulator += event.deltaY;
+          if ((window.pageYOffset || 0) > 70 && downAccumulator >= 36) {
+            hideTopBar();
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', function () {
+        if (!isDesktop.matches && isHidden) {
+          header.classList.remove('top-contact-hidden');
+          isHidden = false;
+        }
+      }, { passive: true });
+
+      updateHeaderState();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', enableTopContactScrollBehavior);
+    } else {
+      enableTopContactScrollBehavior();
+    }
+  })();
+</script>
