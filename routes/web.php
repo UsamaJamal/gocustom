@@ -378,13 +378,14 @@ Route::get('/why-choose-us/',[WhyChooseUsController::class, 'index']);
 Route::get('/about-us/',[AboutUsController::class,'index']);
 
 use App\Http\Controllers\FormSubmitController;
-// The contact form has only the captcha version, so a token without a captcha is refused there.
-Route::post('/submit-contact', [FormSubmitController::class, 'submitContact'])->middleware('spam.guard:captcha');
-// Quote forms go through spam.guard (honeypot, timing token, server-checked "a + b" captcha).
+// Contact and quote forms go through spam.guard (honeypot, timing token, server-checked "a + b" captcha).
+// Every one of their forms shows the captcha, so `:captcha` also refuses a token issued without one.
 // See App\Support\SpamGuard. No per-IP throttle here: behind the Hostinger CDN every visitor
 // can arrive from the same edge IP, so an IP limit would block real customers.
-Route::post('/submit-quote', [FormSubmitController::class, 'submitQuote'])->middleware('spam.guard');
-Route::post('/submit-newsletter', [FormSubmitController::class, 'submitNewsletter']);
+Route::post('/submit-contact', [FormSubmitController::class, 'submitContact'])->middleware('spam.guard:captcha');
+Route::post('/submit-quote', [FormSubmitController::class, 'submitQuote'])->middleware('spam.guard:captcha');
+// The site has no newsletter form at the moment, so only scripts call this; without a token they get no email sent.
+Route::post('/submit-newsletter', [FormSubmitController::class, 'submitNewsletter'])->middleware('spam.guard');
 // Fresh anti-bot token (+ captcha numbers) and CSRF token, so a form can be submitted again
 // without a reload, and an expired session can recover instead of failing with "CSRF token mismatch".
 Route::get('/spam-guard/token/', function (\Illuminate\Http\Request $request) {

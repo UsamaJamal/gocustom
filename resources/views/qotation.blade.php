@@ -556,7 +556,7 @@
                 @endif
                 <form action="{{ url('/submit-quote') }}" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 1rem;">
                     @csrf
-                    @include('components.spam-guard-fields')
+                    @include('components.spam-guard-fields', ['captcha' => true])
                     <input type="hidden" name="form_source" value="quote">
                     <input type="hidden" name="source_form" value="Request a Quote Page">
                     <input type="hidden" name="source_page" value="{{ url()->current() }}">
@@ -679,7 +679,9 @@
                         <label>Message</label>
                         <textarea name="message" rows="4" placeholder="Enter your message"></textarea>
                     </div>
-                    
+
+                    @include('components.human-check', ['theme' => 'light'])
+
                     <!-- Submit button -->
                     <div style="text-align: center; margin-top: 0.625rem;">
                         <button type="submit" class="iq-submit-btn" style="background-color: var(--secondary-color); color: var(--primary-color); border: none; border-radius: 0.375rem; padding: 0.875rem 2.5rem; font-size: 1rem; font-weight: 700; font-family: 'Open Sans', sans-serif; width: 100%; max-width: 20rem; cursor: pointer; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#e0d5d3'" onmouseout="this.style.backgroundColor='var(--secondary-color)'">Get a Quote</button>
