@@ -317,7 +317,7 @@
             
             <form action="{{ url('/submit-quote') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                @include('components.spam-guard-fields')
+                @include('components.spam-guard-fields', ['captcha' => true])
                 @if(session('success'))
                     <div style="background-color: #d4edda; color: #155724; padding: 0.625rem; border-radius: 0.3125rem; margin-bottom: 1.25rem;">
                         {{ session('success') }}
@@ -392,7 +392,11 @@
                 <input type="hidden" name="paper_stock" value="N/A">
                 <input type="hidden" name="paper_coating" value="N/A">
                 <input type="hidden" name="cad_sample" value="N/A">
-                
+
+                <div style="margin-bottom: 1rem;">
+                    @include('components.human-check', ['theme' => 'light'])
+                </div>
+
                 <div class="pqn-btn-wrapper">
                     <button type="submit" class="pqn-btn">Get Free Quote</button>
                 </div>

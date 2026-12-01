@@ -2,12 +2,14 @@
     "Are you a human?" addition check. Use inside a form that also has
     @include('components.spam-guard-fields', ['captcha' => true]); the numbers come from that token,
     and the answer is checked again on the server by the spam.guard middleware.
+    Pass ['theme' => 'light'] on a light form background (dark text instead of white).
 --}}
-<div class="human-check">
+<div class="human-check{{ ($theme ?? null) === 'light' ? ' human-check--light' : '' }}">
     <div class="human-check-header">
         <span class="human-check-title">Are you a human?</span>
-        {{-- The status takes the place of the hint line, so the box never changes size. --}}
-        <p class="human-check-copy">Solve this quick addition before continuing.</p>
+        {{-- The status takes the place of the hint line, so the box never changes size.
+             A span, not a <p>: pages style every <p> (16px on phones, justified), which broke this line. --}}
+        <span class="human-check-copy">Solve this quick addition before continuing.</span>
         <span class="human-check-status" aria-live="polite"></span>
     </div>
     <div class="human-check-control">
@@ -109,6 +111,21 @@
         .human-check-header.has-status .human-check-status { display: block; }
         .human-check-status.is-error { color: #ff6b6b; }
         .human-check-status.is-success { color: #72d17f; }
+        /* Light forms (contact page, product page): dark text on a white box. */
+        .human-check--light { background-color: #ffffff; border-color: rgba(11, 34, 64, 0.15); }
+        .human-check--light .human-check-title,
+        .human-check--light .human-check-question { color: #0B2240; }
+        .human-check--light .human-check-copy { color: #555555; }
+        .human-check--light .human-check-answer {
+            background: #ffffff;
+            border-color: #d1d5db;
+            color: #222222;
+            -webkit-text-fill-color: #222222;
+            caret-color: #222222;
+        }
+        .human-check--light .human-check-answer::placeholder { color: #9ca3af; -webkit-text-fill-color: #9ca3af; }
+        .human-check--light .human-check-status.is-error { color: #c62828; }
+        .human-check--light .human-check-status.is-success { color: #2e7d32; }
         @media (max-width: 48rem) {
             .human-check { padding: 1rem; }
             .human-check-title { font-size: 0.875rem; }

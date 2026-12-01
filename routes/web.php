@@ -378,7 +378,8 @@ Route::get('/why-choose-us/',[WhyChooseUsController::class, 'index']);
 Route::get('/about-us/',[AboutUsController::class,'index']);
 
 use App\Http\Controllers\FormSubmitController;
-Route::post('/submit-contact', [FormSubmitController::class, 'submitContact']);
+// The contact form has only the captcha version, so a token without a captcha is refused there.
+Route::post('/submit-contact', [FormSubmitController::class, 'submitContact'])->middleware('spam.guard:captcha');
 // Quote forms go through spam.guard (honeypot, timing token, server-checked "a + b" captcha).
 // See App\Support\SpamGuard. No per-IP throttle here: behind the Hostinger CDN every visitor
 // can arrive from the same edge IP, so an IP limit would block real customers.

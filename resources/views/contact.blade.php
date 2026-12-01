@@ -539,6 +539,7 @@
                         
                         <form class="contact-form" action="{{ url('/submit-contact') }}" method="post">
                             @csrf
+                            @include('components.spam-guard-fields', ['captcha' => true])
                             <div class="form-group">
                                 <label for="first_name">First Name</label>
                                 <input type="text" id="first_name" name="name" placeholder="Enter Your Name" pattern=".*\S.*" data-qf-trim required>
@@ -558,6 +559,9 @@
                             <div class="form-group full-width">
                                 <label for="message">Message</label>
                                 <textarea id="message" name="message" placeholder="Tell us about your project..." data-qf-trim required></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                @include('components.human-check', ['theme' => 'light'])
                             </div>
                             <div class="submit-btn-wrap">
                                 <button type="submit" class="submit-btn">Send Message <i class="fa-solid fa-arrow-right"></i></button>

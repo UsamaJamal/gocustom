@@ -8,22 +8,24 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Drops bot submissions to the public quote form endpoint.
+ * Drops bot submissions to the public quote and contact form endpoints.
  *
  * Bot-only failures (honeypot, missing token, too fast) get the same success
  * response a real submission gets, so bots can't tell they were filtered, and
  * nothing is emailed. A wrong captcha or an expired page can happen to a real
  * visitor, so those get a normal validation error instead.
+ *
+ * Use as `spam.guard:captcha` on a route whose forms all show the captcha.
  */
 class FormSpamGuard
 {
-    public function handle($request, Closure $next)
+    public function handle($request, Closure $next, $mode = null)
     {
         if (!$request->isMethod('post')) {
             return $next($request);
         }
 
-        $reason = SpamGuard::reject($request);
+        $reason = SpamGuard::reject($request, $mode === 'captcha');
         if ($reason === false) {
             return $next($request);
         }

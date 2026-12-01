@@ -2206,7 +2206,7 @@
                 
                 <form action="{{ url('/submit-quote') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    @include('components.spam-guard-fields')
+                    @include('components.spam-guard-fields', ['captcha' => true])
                     
                     <style>
                         .hero-quote-box .form-grid-3 {
@@ -2528,6 +2528,10 @@
 
                     <div style="margin-bottom: 0.875rem; flex: 1; display: flex; flex-direction: column;" class="input-group">
                         <textarea name="message" class="quote-input" placeholder="Enter your message"></textarea>
+                    </div>
+
+                    <div style="margin-bottom: 0.875rem;">
+                        @include('components.human-check', ['theme' => 'light'])
                     </div>
 
                     <div style="text-align: center; padding-bottom: 0; margin-top: auto;">

@@ -57,10 +57,12 @@ class SpamGuard
     /**
      * Returns false when the request looks human, otherwise one of:
      * honeypot, token, fast (bots) or expired, captcha (can happen to people).
+     * With $requireCaptcha, a token issued without a captcha is refused too, so a bot can't skip
+     * the question by fetching a captcha-free token from /spam-guard/token.
      *
      * @return false|string
      */
-    public static function reject(Request $request)
+    public static function reject(Request $request, bool $requireCaptcha = false)
     {
         if (trim((string) $request->input(self::HONEYPOT_FIELD)) !== '') {
             return 'honeypot';
@@ -79,6 +81,9 @@ class SpamGuard
             return 'expired';
         }
 
+        if ($requireCaptcha && $payload['c'] === null) {
+            return 'captcha';
+        }
         if ($payload['c'] !== null) {
             $answer = trim((string) $request->input(self::ANSWER_FIELD));
             if ($answer === '' || (int) $answer !== (int) $payload['c']) {
