@@ -52,9 +52,9 @@
     }
 
     .product-faq-question-text {
-        color: #0A2240 !important;
+        color: var(--primary-color, #000) !important;
         font-weight: 600;
-        font-size: 1.125rem;
+        font-size: 1.25rem;
         line-height: 1.5;
     }
 
@@ -104,7 +104,8 @@
 
     .product-faq-answer p {
         margin: 0;
-        font-size: 0.9375rem;
+        font-size: 1rem !important;
+        font-weight: 400;
         line-height: 1.6;
         color: #000;
         text-align: justify;
@@ -124,7 +125,8 @@
             font-size: 0.9375rem;
         }
         .product-faq-question-text {
-            font-size: 1rem;
+            font-size: 1.25rem;
+            font-weight: 600;
         }
         .product-faq-item.active .product-faq-question::after {
             left: 1.25rem;

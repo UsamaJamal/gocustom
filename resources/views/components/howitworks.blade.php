@@ -8,6 +8,12 @@
         width: 100%;
         position: relative;
         overflow: hidden;
+        box-sizing: border-box;
+        line-height: normal;
+    }
+
+    .how-it-works-section *, .how-it-works-section *::before, .how-it-works-section *::after {
+        box-sizing: border-box;
     }
 
     .hiw-container {
@@ -64,11 +70,12 @@
     }
 
     .hiw-subtitle {
-        font-size: 0.9062rem;
+        font-size: 1rem !important;
         color: rgba(255, 255, 255, 0.8);
         max-width: 42.5rem;
         margin: 0 auto 2.1875rem;
         line-height: 1.5;
+        text-align: center;
     }
 
     .hiw-grid {
@@ -102,7 +109,7 @@
         max-height: 100%;
         max-width: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 0.625rem 0.9375rem rgba(0, 0, 0, 0.25));
+        filter: drop-shadow(0 0.625rem 0.9375rem rgba(0, 0, 0, 0.25)) !important;
     }
 
 .hiw-step-title {
@@ -115,13 +122,11 @@
     }
 
     .hiw-step-desc {
-
-        font-size: 0.9725rem;
+        font-size: 1rem !important;
         color: rgba(255, 255, 255, 0.75);
         line-height: 1.55;
         margin: 0;
-        text-align: center;
-
+        text-align: justify;
     }
 
     @media (max-width: 61.9375rem) {
@@ -166,7 +171,7 @@
 </style>
 
 <section
-    class="how-it-works-section {{ request()->is('/') || (isset($hideOnMobile) && $hideOnMobile) ? 'hide-on-mobile-home' : '' }}">
+    class="how-it-works-section hide-on-mobile-home">
     <img src="{{ asset('uploads/request-sample-kit-dots.svg') }}" alt="Decorative dotted background pattern" class="hiw-bg-dots">
     <div class="hiw-container">
         <div class="hiw-label">HOW IT WORKS</div>

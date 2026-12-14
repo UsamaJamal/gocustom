@@ -206,10 +206,9 @@
         .author-name {
             font-family: 'Open Sans', sans-serif;
             font-weight: 700;
-            font-style: bold;
-            font-size: 3.375rem;
-            line-height: 4.8656rem;
-            letter-spacing: -0.0469rem;
+            font-size: 2rem;
+            line-height: 1.25;
+            letter-spacing: 0;
             color: var(--color-text-primary);
             margin-bottom: 0.75rem;
         }
@@ -446,8 +445,8 @@
             }
 
             .author-name {
-                font-size: 2.5rem;
-                line-height: 3.375rem;
+                font-size: 2rem;
+                line-height: 1.25;
             }
 
             .author-bio {
@@ -486,8 +485,8 @@
             }
 
             .author-name {
-                font-size: 2.25rem;
-                line-height: 3rem;
+                font-size: 2rem;
+                line-height: 1.25;
                 text-align: left;
             }
             
@@ -527,8 +526,8 @@
             }
 
             .author-name {
-                font-size: 2rem;
-                line-height: 2.75rem;
+                font-size: 1.375rem !important;
+                line-height: 1.25;
             }
 
             .author-bio {
@@ -558,9 +557,9 @@
             }
 
             .author-name {
-                font-size: 1.75rem;
-                line-height: 2.375rem;
-                letter-spacing: -0.0312rem;
+                font-size: 1.375rem !important;
+                line-height: 1.25;
+                letter-spacing: 0;
             }
 
             .hero-section {
@@ -585,8 +584,8 @@
             }
 
             .author-name {
-                font-size: 1.5rem;
-                line-height: 2rem;
+                font-size: 1.375rem !important;
+                line-height: 1.25;
                 margin-bottom: 0.5rem;
                 text-align:center;
             }
@@ -635,8 +634,8 @@
             }
 
             .author-name {
-                font-size: 1.375rem;
-                line-height: 1.875rem;
+                font-size: 1.375rem !important;
+                line-height: 1.25;
             }
 
             .blog-card__image {

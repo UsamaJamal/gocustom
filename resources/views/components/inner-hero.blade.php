@@ -72,9 +72,11 @@
     }
 
     .inner-hero-title {
-        font-size: 2.625rem;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 2rem;
         font-weight: 700;
-        line-height: 1.2;
+        line-height: 1.25;
+        letter-spacing: 0;
         margin-bottom: 1.25rem;
         color: #ffffff;
     }
@@ -125,6 +127,13 @@
 
         .inner-hero-breadcrumb {
             display: none;
+        }
+    }
+
+    @media (max-width: 48rem) {
+        .inner-hero-title {
+            font-size: 1.375rem !important;
+            line-height: 1.25;
         }
     }
 </style>

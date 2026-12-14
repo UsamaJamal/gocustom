@@ -91,9 +91,9 @@
         justify-content: space-between;
         align-items: center;
         cursor: pointer;
-        font-weight: 500;
-        font-size: 1.125rem;
-        color: #222;
+        font-weight: 600;
+        font-size: 1.25rem;
+        color: var(--primary-color, #000);
         transition: background-color 0.3s;
     }
     .faq-item-header:hover {
@@ -106,7 +106,7 @@
     }
     .faq-item.active .faq-item-header {
         background-color: #fff;
-        color: #111;
+        color: var(--primary-color, #000);
         border-bottom: 1px solid #f0f0f0;
     }
     .faq-item-body {
@@ -122,7 +122,8 @@
     }
     .faq-item-body p {
         color: #000;
-        font-size: 1rem;
+        font-size: 1rem !important;
+        font-weight: 400;
         line-height: 1.6;
         margin: 0;
     }
@@ -132,7 +133,8 @@
             display: none !important;
         }
         .faq-item-header {
-            font-size: 1rem;
+            font-size: 1.25rem;
+            font-weight: 600;
             padding: 1rem 1.25rem;
         }
     }

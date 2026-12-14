@@ -138,15 +138,14 @@
 
 
 
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap');
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap');
 
     .hero-title {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Open Sans', sans-serif;
         font-weight: 700;
-        font-size: 3.125rem;
-        line-height: 1.2;
-        letter-spacing: 0%;
+        font-size: 2rem;
+        line-height: 1.25;
+        letter-spacing: 0;
         color: #000;
         margin-bottom: 0.875rem;
         overflow-wrap: break-word;
@@ -344,7 +343,7 @@
         }
 
         .hero-title {
-            font-size: 1.875rem;
+            font-size: 2rem;
             line-height: 1.25;
             text-align: center;
             max-width: 26rem;
@@ -455,7 +454,7 @@
         }
 
         .hero-title {
-            font-size: 1.25rem !important;
+            font-size: 1.375rem !important;
             line-height: 1.25;
             max-width: 16.5rem;
             margin-left: auto;

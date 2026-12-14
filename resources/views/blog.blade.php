@@ -63,6 +63,10 @@
             box-sizing: border-box;
         }
 
+        main .about-hero-content p {
+            font-size: 16px;
+        }
+
         .container {
             max-width: var(--container-width);
             margin: 0 auto;

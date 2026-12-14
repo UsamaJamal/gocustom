@@ -17,8 +17,10 @@
     }
     .dynamic-hero h1 {
         font-family: 'Open Sans', sans-serif;
-        font-size: 2.625rem;
+        font-size: 2rem;
         font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: 0;
         margin-bottom: 0;
         color: var(--section-text-color, #111);
     }
@@ -91,9 +93,10 @@
         margin: 1.25rem 0;
     }
 
-    @media (max-width: 47.9375rem) {
+    @media (max-width: 48rem) {
         .dynamic-hero h1 {
-            font-size: 1.75rem;
+            font-size: 1.375rem !important;
+            line-height: 1.25;
         }
         .dynamic-breadcrumb {
             display: none;

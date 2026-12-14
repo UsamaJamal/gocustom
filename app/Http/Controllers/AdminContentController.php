@@ -126,8 +126,8 @@ class AdminContentController extends Controller
     {
         $table = ['products'=>'admin_products','categories'=>'admin_categories','blogs'=>'admin_blogs','pages'=>'admin_pages','authors'=>'admin_authors'][$module];
         $columns = [
-            'products' => ['title','slug','status','show_home','show_as_custom_box','image','nav_image','images','description','long_description','alt_text','box_style','material','printing','finishing','dimensions','moq','turnaround','meta_title','meta_description','meta_keywords','robots','rating_value','review_count','price','schema','related'],
-            'categories' => ['title','slug','status','parent_id','is_nav_group','show_in_nav','show_home','image','icon','hero_image','banner_image','hero_title','hero_badge','hero_description','description','products_heading','products_description','feature_title','why_choose_title','why_choose_description','feature_sections','meta_title','meta_description','meta_keywords','robots','rating_value','review_count','price','schema'],
+            'products' => ['title','slug','status','show_home','show_as_custom_box','image','nav_image','sample_kit_image','images','description','long_description','alt_text','box_style','material','printing','finishing','dimensions','moq','turnaround','meta_title','meta_description','meta_keywords','robots','rating_value','review_count','price','schema','related'],
+            'categories' => ['title','slug','status','parent_id','is_nav_group','show_in_nav','show_home','image','icon','hero_image','banner_image','hero_title','hero_badge','hero_description','description','card_description','products_heading','products_description','feature_title','feature_description','why_choose_title','why_choose_description','feature_sections','meta_title','meta_description','meta_keywords','robots','rating_value','review_count','price','schema'],
             'blogs' => ['title','slug','status','show_home','set_home','image','author_id','author_name','publish_date','blog_category','tags','excerpt','key_takeaways','content','toc_title','author_description','author_bio','alt_text','meta_title','meta_description','meta_keywords','robots','schema','faqs','related'],
             'pages' => ['title','slug','status','show_home','image','heading','content','position','appearance','alt_text','meta_title','meta_description','meta_keywords','robots','schema'],
             'authors' => ['title','slug','status','designation','bio','toc_title','description','image','facebook','twitter','linkedin'],
@@ -144,6 +144,10 @@ class AdminContentController extends Controller
             'price' => 'nullable|string|max:255',
             'schema' => 'nullable|string|max:50000',
             'hero_description' => 'nullable|string',
+            'card_description' => 'nullable|string|max:500',
+            'products_heading' => 'nullable|string|max:255',
+            'feature_description' => 'nullable|string',
+            'sample_kit_image' => 'nullable|file|image',
         ];
 
         if ($module === 'blogs') {
@@ -156,12 +160,16 @@ class AdminContentController extends Controller
 
         $request->validate($rules);
         $fields = $columns;
-        $payload = collect($request->except(['_token','_method','images','existing_images','gallery_order','gallery_existing','gallery_file','image','nav_image','hero_image','banner_image','icon','categories','related','faq_question','faq_answer']))->only($fields)->all();
+        $payload = collect($request->except(['_token','_method','images','existing_images','gallery_order','gallery_existing','gallery_file','image','nav_image','sample_kit_image','hero_image','banner_image','icon','categories','related','faq_question','faq_answer']))->only($fields)->all();
         \Log::info('AdminContentController payload for ' . $module, $payload);
         $payload['title'] = $request->title; $payload['slug'] = Str::slug($request->slug ?: $request->title); $payload['updated_at'] = now();
 
         if (isset($payload['hero_description']) && is_string($payload['hero_description'])) {
             $payload['hero_description'] = trim($payload['hero_description']);
+        }
+
+        if (isset($payload['card_description']) && is_string($payload['card_description'])) {
+            $payload['card_description'] = trim($payload['card_description']);
         }
 
         if (isset($payload['publish_date']) && !empty(trim($payload['publish_date']))) {
@@ -237,14 +245,14 @@ class AdminContentController extends Controller
             $payload['feature_sections'] = json_encode($featureSections);
         }
 
-        foreach (['image', 'nav_image', 'hero_image', 'banner_image', 'icon'] as $field) {
+        foreach (['image', 'nav_image', 'sample_kit_image', 'hero_image', 'banner_image', 'icon'] as $field) {
             if (in_array($field, $fields) && $request->input('remove_' . $field) == '1') {
                 $payload[$field] = null;
             }
             if ($request->hasFile($field)) {
                 if (in_array($field, $fields)) {
                     $file = $request->file($field);
-                    $fileName = $file->getClientOriginalName();
+                    $fileName = $field === 'sample_kit_image' ? Str::uuid() . '.' . $file->extension() : $file->getClientOriginalName();
                     $uploadPath = public_path('uploads');
                     if (!is_dir($uploadPath)) {
                         mkdir($uploadPath, 0775, true);
@@ -298,7 +306,6 @@ class AdminContentController extends Controller
                 });
 
                 $finalImages = array_values(array_map(fn($item) => $item['path'], $orderedList));
-                $finalImages = array_slice($finalImages, 0, 4);
                 $payload['images'] = json_encode($finalImages);
             } else {
                 $existingImages = json_decode((string) $request->input('existing_images', '[]'), true) ?: [];

@@ -130,7 +130,7 @@
 
     .testimonial-text {
         font-family: 'DM Sans', sans-serif;
-        font-size: 0.8438rem;
+        font-size: 16px;
         line-height: 1.45;
         color: rgba(255, 255, 255, 0.95);
         margin-bottom: 0.75rem;
@@ -289,7 +289,7 @@
         }
 
         .testimonial-text {
-            font-size: 0.75rem;
+            font-size: 16px;
             line-height: 1.4;
             margin-bottom: 0.5rem;
         }

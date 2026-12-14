@@ -175,6 +175,15 @@
             max-height: none !important;
         }
 
+        .desktop-title-desc .desc-text a,
+        .mobile-title-desc .desc-text a {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        .desktop-title-desc .desc-text p,
+        .mobile-title-desc .desc-text p { margin: 0; }
+
         .hero-images {
             flex: 0 0 44%;
             min-width: 0;
@@ -241,15 +250,47 @@
             display: inline-block;
         }
         
+        .thumbnail-gallery { position: relative; min-width: 0; }
         .thumbnails {
             display: flex;
             gap: 0.75rem;
             justify-content: flex-start;
             width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
         }
+        .thumbnails::-webkit-scrollbar { display: none; }
+        .thumbnail-gallery:focus, .thumbnails:focus, .thumb:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+        .thumbnail-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 2rem;
+            height: 2rem;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            appearance: none;
+            background: #0B2545;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+        .thumbnail-nav[hidden] { display: none; }
+        .thumbnail-nav:focus, .thumbnail-nav:active { outline: none !important; box-shadow: none !important; }
+        .thumbnail-nav:focus-visible { outline: 2px solid #fff !important; outline-offset: 2px; }
+        .thumbnail-nav-prev { left: -1rem; }
+        .thumbnail-nav-next { right: -1rem; }
         
         .thumb {
             width: calc((100% - 2.25rem) / 4);
+            flex: 0 0 calc((100% - 2.25rem) / 4);
             aspect-ratio: 1 / 1;
             background-color: #FFFFFF;
             border-radius: 0.5rem;
@@ -297,11 +338,14 @@
         }
 
         .hero-form h1 {
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
             font-size: 2rem;
             margin-top: -0.5rem;
             margin-bottom: 0.625rem;
             color: #000;
-            line-height: 1.2;
+            line-height: 1.25;
+            letter-spacing: 0;
         }
         .hero-form > p {
             color: #000;
@@ -364,6 +408,16 @@
             display: none;
         }
 
+        .mobile-product-title {
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            line-height: 1.25;
+            letter-spacing: 0;
+            color: #000;
+            margin-bottom: 0.625rem;
+        }
+
         @media (max-width: 61.9375rem) {
             .desktop-title-desc {
                 display: none !important;
@@ -379,6 +433,13 @@
             .trust-badges-container,
             .features-badges-section {
                 display: none !important;
+            }
+        }
+
+        @media (max-width: 48rem) {
+            .mobile-product-title {
+                font-size: 1.375rem !important;
+                line-height: 1.25;
             }
         }
 
@@ -786,7 +847,7 @@
             width: 100%;
             border-collapse: collapse;
             font-family: 'DM Sans', sans-serif;
-            font-size: 0.875rem;
+            font-size: 16px;
         }
         
         .specs-table tr:nth-child(odd) {
@@ -1400,7 +1461,7 @@
         .product-card span,
         .product-card .product-title {
             display: block;
-            font-size: 1.125rem;
+            font-size: 1rem;
             font-weight: 700;
             color: #000;
             margin-bottom: 0.625rem;
@@ -1631,7 +1692,7 @@
                 width: calc((100% - 1.5rem) / 4);
                 height: auto;
                 aspect-ratio: 1 / 1;
-                flex: 1;
+                flex: 0 0 calc((100% - 1.5rem) / 4);
             }
             .form-row, .form-grid-3, .form-grid-2-upload {
                 display: grid;
@@ -2105,9 +2166,7 @@
                 $catTitle = $productCategory ? strtoupper($productCategory->title) : 'PRODUCTS';
                 $catUrl = $productCategory ? url('/' . ($productCategory->slug ?? \Illuminate\Support\Str::slug($productCategory->title))) . '/' : '#';
                 
-                $descText = html_entity_decode(html_entity_decode(strip_tags($product['description'] ?? 'Custom printed boxes crafted to protect your products while showcasing your brand with premium-quality printing and luxury finishes.')));
-                $limit = 260;
-                $isLong = strlen($descText) > $limit;
+                $descHtml = $product['description'] ?? 'Custom printed boxes crafted to protect your products while showcasing your brand with premium-quality printing and luxury finishes.';
             @endphp
             <div class="desktop-breadcrumb" style="font-size: 0.8125rem; margin-bottom: 0.9375rem; color: #333;">
                 <a href="/" style="color: #333; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;">
@@ -2118,11 +2177,11 @@
             </div>
             
             <div class="desktop-title-desc">
-                <h1 style="font-size: 2.25rem; margin-bottom: 0.625rem; color: #000; line-height: 1.2; font-family: 'Open Sans', sans-serif;">{{ $pTitle }}</h1>
+                <h1 style="font-size: 2rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; margin-bottom: 0.625rem; color: #000; font-family: 'Open Sans', sans-serif;">{{ $pTitle }}</h1>
                 
-                <p class="desc-text" style="color: #000; font-size: 0.9375rem; line-height: 1.6; margin-bottom: 1.5625rem; text-align: justify;">
-                    {{ $descText }}
-                </p>
+                <div class="desc-text" style="color: #000; font-size: 16px; line-height: 1.6; margin-bottom: 1.5625rem; text-align: justify;">
+                    {!! $descHtml !!}
+                </div>
             </div>
         </div>
         <div class="container hero-container">
@@ -2165,6 +2224,8 @@
                     <img id="product-main-image" src="{{ asset($pMainImg) }}" alt="{{ !empty($product['alt_text']) ? $product['alt_text'] : $pMainImgCleanName }}" title="{{ $pMainImgCleanName }}" onerror="this.src='https://placehold.co/600x500/eeeeee/555555?text={{ urlencode($pMainImgCleanName) }}'">
                 </div>
                 @if(count($pGallery))
+                <div class="thumbnail-gallery">
+                <button type="button" class="thumbnail-nav thumbnail-nav-prev" aria-label="Previous product images" hidden>&#8249;</button>
                 <div class="thumbnails">
                     @foreach($pGallery as $galleryIndex => $galleryImage)
                         @php $galleryImage = \Illuminate\Support\Str::startsWith($galleryImage, ['storage/', 'uploads/', 'images/']) ? $galleryImage : 'storage/' . $galleryImage; @endphp
@@ -2173,15 +2234,17 @@
                         </div>
                     @endforeach
                 </div>
+                <button type="button" class="thumbnail-nav thumbnail-nav-next" aria-label="Next product images" hidden>&#8250;</button>
+                </div>
                 @endif
                 
             </div>
 
             <div class="mobile-title-desc">
-                <div class="mobile-product-title" style="font-size: 1.75rem; margin-bottom: 0.625rem; color: #000; line-height: 1.2; font-family: 'Open Sans', sans-serif; font-weight: 700;">{{ $pTitle }}</div>
-                <p class="desc-text" style="color: #333; font-size: 0.9375rem; line-height: 1.6; margin-bottom: 1.25rem; text-align: justify;">
-                    {{ $descText }}
-                </p>
+                <div class="mobile-product-title">{{ $pTitle }}</div>
+                <div class="desc-text" style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 1.25rem; text-align: justify;">
+                    {!! $descHtml !!}
+                </div>
             </div>
 
             <script>
@@ -2365,7 +2428,7 @@
                             border: none !important;
                             border-radius: 0.5rem !important;
                             font-weight: 700 !important;
-                            font-size: 0.9375rem !important;
+                            font-size: 16px !important;
                             cursor: pointer !important;
                             width: 16.5rem !important;
                             max-width: 100% !important;
@@ -2582,7 +2645,7 @@
                 .specs-table td {
                     border: 1px solid #EAEAEA !important;
                     padding: 0.75rem 0.9375rem !important;
-                    font-size: 0.8125rem !important;
+                    font-size: 16px !important;
                     color: #333 !important;
                 }
                 .specs-table tr:nth-child(odd) {
@@ -2602,8 +2665,16 @@
         <div style="border-radius: 0.5rem; overflow: hidden; border: 1px solid #DDDDDD;">
             <table class="specs-table" style="border-style: hidden; width: 100%;">
                 <tr>
-                    <td>Retail Boxes</td>
-                    <td>All Custom Sizes & Shapes</td>
+                    <td>Product Name</td>
+                    <td>{{ $pTitle }}</td>
+                </tr>
+                <tr>
+                    <td>Dimensions (L x W x H)</td>
+                    <td>Custom Dimensions &amp; Sizes</td>
+                </tr>
+                <tr>
+                    <td>Box By Style</td>
+                    <td>Custom Style &amp; Shape</td>
                 </tr>
                 <tr>
                     <td>MOQ</td>
@@ -2631,11 +2702,11 @@
                 </tr>
                 <tr>
                     <td>Turnaround</td>
-                    <td>{{ $product['turnaround'] ?? '4-6 days Rush' }}</td>
+                    <td>8-10 Days, 4-6 Days on Rush</td>
                 </tr>
                 <tr>
                     <td>Shipping</td>
-                    <td>Flat</td>
+                    <td>Free</td>
                 </tr>
             </table>
         </div>
@@ -2645,7 +2716,7 @@
     @include('components.coating-finishing', ['productPageOnly' => true])
 
     <!-- How It Works Component (Simple 4-Step Order Process) -->
-    @include('components.howitworks', ['hideOnMobile' => true])
+    @include('components.howitworks')
 
     <!-- Product Testimonials -->
     @include('components.product-testimonials')
@@ -3180,6 +3251,34 @@ function toggleFaq(element) {
                 item.classList.toggle('active', item === thumb);
             });
         }
+
+        document.querySelectorAll('.thumbnail-gallery').forEach(function (gallery) {
+            const track = gallery.querySelector('.thumbnails');
+            const previous = gallery.querySelector('.thumbnail-nav-prev');
+            const next = gallery.querySelector('.thumbnail-nav-next');
+            [previous, next].forEach(function (button) {
+                button.addEventListener('pointerdown', function (event) { event.preventDefault(); });
+            });
+            function updateNavigation() {
+                previous.hidden = track.scrollLeft <= 1;
+                next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+            }
+            function scrollThumbnails(direction) {
+                const thumbnails = track.querySelectorAll('.thumb');
+                if (!thumbnails.length) return;
+                const step = thumbnails.length > 1
+                    ? thumbnails[1].offsetLeft - thumbnails[0].offsetLeft
+                    : thumbnails[0].offsetWidth;
+                const currentIndex = Math.round(track.scrollLeft / step);
+                const targetIndex = Math.max(0, Math.min(thumbnails.length - 1, currentIndex + direction * 4));
+                track.scrollTo({ left: targetIndex * step, behavior: 'smooth' });
+            }
+            previous.addEventListener('click', function () { scrollThumbnails(-1); });
+            next.addEventListener('click', function () { scrollThumbnails(1); });
+            track.addEventListener('scroll', updateNavigation, { passive: true });
+            window.addEventListener('resize', updateNavigation);
+            updateNavigation();
+        });
 
         document.addEventListener('click', function (event) {
             const formControlSelector = '.hero-form .form-control, .quote-form .form-control, .hero-form .custom-select-trigger, .quote-form .custom-select-trigger';

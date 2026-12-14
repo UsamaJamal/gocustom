@@ -115,6 +115,17 @@
                 <input type="file" name="nav_image" accept="image/*">
                 <small>Popular Product dropdown mein product name ke saath ye icon show hoga. Khali chhorne par Featured Image use hogi.</small>
             </div>
+            <div class="field">
+                <label>Request A Sample Kit Info Image</label>
+                @if($editing && !empty($item['sample_kit_image']))
+                    <div class="single-image-wrapper" style="margin-bottom:0.5rem; position:relative; display:inline-block;">
+                        <img src="{{ $resolveImg($item['sample_kit_image']) }}" alt="Sample kit image" style="height:3.75rem; border-radius:0.25rem; border:1px solid #ddd; display:block;">
+                        <span onclick="removeSingleImage(this, 'sample_kit_image')" style="position:absolute; top:-0.375rem; right:-0.375rem; background:#e74c3c; color:white; border-radius:50%; width:1.125rem; height:1.125rem; display:flex; align-items:center; justify-content:center; font-size:0.875rem; font-weight:bold; cursor:pointer;" title="Remove Image">&times;</span>
+                    </div>
+                @endif
+                <input type="file" name="sample_kit_image" accept="image/*">
+                <small>Leave empty to use the default sample kit image.</small>
+            </div>
         </div>
     </div>
 
@@ -224,9 +235,10 @@
             <div class="field full" style="margin-top: 0.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.625rem; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line);">
                     <div>
-                        <label style="font-weight: 700; font-size: 0.9375rem; color: var(--text); margin-bottom: 0.125rem; display: block;">Product Gallery (Max 4 Images)</label>
-                        <small style="color: var(--muted); font-size: 0.8125rem;">Upload or replace the 4 gallery images for this product (Image 1 to 4). Choose a file to upload or click trash to clear.</small>
+                        <label style="font-weight: 700; font-size: 0.9375rem; color: var(--text); margin-bottom: 0.125rem; display: block;">Product Gallery</label>
+                        <small style="color: var(--muted); font-size: 0.8125rem;">Add or replace gallery images. Choose a file to upload or click trash to clear.</small>
                     </div>
+                    <button type="button" class="btn light" onclick="addGalleryRow()">Add Image</button>
                 </div>
 
                 @php
@@ -238,7 +250,7 @@
                 @endphp
 
                 <div id="galleryRowsContainer" style="display: flex; flex-direction: column; gap: 0.625rem;">
-                    @for($slot = 1; $slot <= 4; $slot++)
+                    @for($slot = 1; $slot <= max(4, count($imgs)); $slot++)
                         @php
                             $idx = $slot - 1;
                             $existingImg = $imgs[$idx] ?? null;
@@ -511,6 +523,34 @@
             if (cb.closest('.dropdown-option-item').style.display !== 'none') cb.checked = selectAll;
         });
         updateMultiselectDisplay(containerId);
+    }
+
+    function addGalleryRow() {
+        const container = document.getElementById('galleryRowsContainer');
+        const row = container.lastElementChild.cloneNode(true);
+        const idx = container.children.length;
+        const slot = idx + 1;
+        row.dataset.slot = slot;
+        row.querySelector('b').textContent = slot;
+        row.querySelector('input[name^="gallery_order"]').name = `gallery_order[${idx}]`;
+        row.querySelector('input[name^="gallery_order"]').value = slot;
+        const existing = row.querySelector('.gallery-existing-input');
+        existing.name = `gallery_existing[${idx}]`;
+        existing.value = '';
+        const file = row.querySelector('.gallery-file-input');
+        file.name = `gallery_file[${idx}]`;
+        file.value = '';
+        file.setAttribute('onchange', `previewGalleryRow(this, ${idx})`);
+        file.title = `Choose image for slot ${slot}`;
+        const clear = row.querySelector('button');
+        clear.setAttribute('onclick', `clearGallerySlot(this, ${idx})`);
+        clear.title = `Clear Image ${slot}`;
+        row.querySelector('.existing-file-info').style.display = 'none';
+        const preview = row.querySelector('.gallery-preview-box');
+        preview.id = `gallery-preview-${idx}`;
+        preview.title = `Image ${slot} Preview`;
+        preview.innerHTML = '<span style="font-size: 0.625rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">Empty</span>';
+        container.appendChild(row);
     }
 
     function previewGalleryRow(input, idx) {

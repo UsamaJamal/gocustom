@@ -220,9 +220,9 @@
         .industry-card__bottom {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             flex: 1;
-            min-height: 5.375rem;
+            min-height: 6.25rem;
             width: 100%;
             box-sizing: border-box;
             padding: 0.75rem 0.875rem;
@@ -241,7 +241,7 @@
             display: block;
             font-family: 'Open Sans', sans-serif;
             font-weight: 700;
-            font-size: 0.9375rem;
+            font-size: 1rem;
             line-height: 1.2;
             letter-spacing: 0;
             text-transform: capitalize;
@@ -267,14 +267,18 @@
         .industry-card__text {
             font-family: 'DM Sans', sans-serif;
             font-weight: 400;
-            font-size: 0.75rem;
-            line-height: 1.35;
+            font-size: 1rem;
+            line-height: 1.4;
             color: #000;
             text-align: left;
             margin: 0;
-            white-space: nowrap;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
             text-overflow: ellipsis;
+            white-space: normal;
+            word-break: break-word;
         }
 
         /* ─────────────────────────────────────────
@@ -2275,9 +2279,14 @@
                                     </svg>
                                 </span>
                             </div>
+                            @php
+                                $cardDescRaw = !empty(trim((string) ($cat['card_description'] ?? '')))
+                                    ? $cat['card_description']
+                                    : ($cat['description'] ?? 'Premium packaging with a luxury feel and durable structure.');
+                                $cardDesc = trim(preg_replace('/\s+/', ' ', html_entity_decode(html_entity_decode(strip_tags((string) $cardDescRaw)))));
+                            @endphp
                             <p class="industry-card__text">
-                                {{ Str::limit(html_entity_decode(html_entity_decode(strip_tags($cat['description'] ??
-                                'Premium packaging with a luxury feel and durable structure.'))), 45) }}
+                                {{ $cardDesc !== '' ? $cardDesc : 'Premium packaging with a luxury feel and durable structure.' }}
                             </p>
                         </div>
                     </a>
@@ -2305,12 +2314,71 @@
                 width: 100%;
             }
 
-            .best-seller-grid {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 1.5rem;
-                margin-top: 1.875rem;
+            .best-seller-carousel {
+                position: relative;
                 width: 100%;
+                margin-top: 1.875rem;
+            }
+
+            .best-seller-viewport {
+                overflow: hidden;
+                width: 100%;
+            }
+
+            .best-seller-grid {
+                --bs-cols: 4;
+                --bs-gap: 1.5rem;
+                display: grid;
+                grid-auto-flow: column;
+                grid-auto-columns: calc((100% - (var(--bs-cols) - 1) * var(--bs-gap)) / var(--bs-cols));
+                gap: var(--bs-gap);
+                margin-top: 0;
+                width: 100%;
+                transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: transform;
+            }
+
+            .bs-nav-btn {
+                position: absolute;
+                top: calc(50% - 1.125rem);
+                transform: translateY(-50%);
+                z-index: 5;
+                width: 2.5rem;
+                height: 2.5rem;
+                border-radius: 50%;
+                border: 1.5px solid rgba(11, 34, 64, 0.16);
+                background: #ffffff;
+                color: var(--primary-color, #0B2240);
+                box-shadow: 0 0.25rem 0.75rem rgba(11, 34, 64, 0.15);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+            }
+
+            .bs-nav-btn:hover {
+                background: var(--primary-color, #0B2240);
+                border-color: var(--primary-color, #0B2240);
+                color: var(--secondary-color, #FFB400);
+            }
+
+            .bs-nav-btn:active {
+                transform: translateY(-50%) scale(0.95);
+            }
+
+            .bs-nav-prev {
+                left: -1.25rem;
+            }
+
+            .bs-nav-next {
+                right: -1.25rem;
+            }
+
+            .bs-nav-btn.is-hidden {
+                opacity: 0;
+                pointer-events: none;
+                visibility: hidden;
             }
 
             .bs-card {
@@ -2343,7 +2411,7 @@
             .bs-card__title {
                 font-family: 'Open Sans', sans-serif;
                 font-weight: 700;
-                font-size: 0.9375rem;
+                font-size: 1rem;
                 color: #222;
                 text-align: center;
             }
@@ -2366,7 +2434,7 @@
 
             @media (max-width: 61.9375rem) {
                 .best-seller-grid {
-                    grid-template-columns: repeat(3, 1fr);
+                    --bs-cols: 3;
                 }
             }
 
@@ -2376,8 +2444,21 @@
                 }
 
                 .best-seller-grid {
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 1rem;
+                    --bs-cols: 2;
+                    --bs-gap: 1rem;
+                }
+
+                .bs-nav-btn {
+                    width: 2.125rem;
+                    height: 2.125rem;
+                }
+
+                .bs-nav-prev {
+                    left: 0.25rem;
+                }
+
+                .bs-nav-next {
+                    right: 0.25rem;
                 }
 
                 .bs-heading {
@@ -2398,36 +2479,111 @@
                 <p class="bs-desc">Custom packaging for every industry, from retail and beauty to
                     electronics&mdash;designed to fit your style and requirements.</p>
 
-                <div class="best-seller-grid">
-                    @php
-                    $bestSellerProductIds = array_map('intval', (array) ($settings['bestseller_products'] ?? []));
-                    $productsById = collect($products)->keyBy('id');
-                    $bestSellers = collect($bestSellerProductIds)
-                    ->map(fn ($id) => $productsById->get($id))
-                    ->filter(fn ($product) => $product && ($product['status'] ?? '') === 'published')
-                    ->values();
-                    @endphp
-                    @foreach($bestSellers as $item)
-                    @php
-                    $catSlug = $item['slug'] ?? Str::slug($item['title']);
-                    $catUrl = url('/' . $catSlug) . '/';
-                    $bsImg = !empty($item['image'])
-                    ? (\Illuminate\Support\Str::startsWith($item['image'], ['storage/', 'uploads/', 'images/'])
-                    ? $item['image']
-                    : 'storage/' . $item['image'])
-                    : 'uploads/Gift-Boxes.webp';
-                    @endphp
-                    <a href="{{ $catUrl }}" class="bs-card">
-                        <div class="bs-card__img-wrap">
-                            <img src="{{ asset($bsImg) }}" alt="{{ $item['title'] }}" title="{{ $item['title'] }}"
-                                onerror="this.src='https://placehold.co/300x300/dddddd/555555?text={{ urlencode($item['title']) }}'">
+                <div class="best-seller-carousel" id="bestSellerCarousel">
+                    <button type="button" class="bs-nav-btn bs-nav-prev is-hidden" aria-label="Previous best seller products">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <div class="best-seller-viewport">
+                        <div class="best-seller-grid">
+                            @php
+                            $bestSellerProductIds = array_map('intval', (array) ($settings['bestseller_products'] ?? []));
+                            $productsById = collect($products)->keyBy('id');
+                            $bestSellers = collect($bestSellerProductIds)
+                            ->map(fn ($id) => $productsById->get($id))
+                            ->filter(fn ($product) => $product && ($product['status'] ?? '') === 'published')
+                            ->values();
+                            @endphp
+                            @foreach($bestSellers as $item)
+                            @php
+                            $catSlug = $item['slug'] ?? Str::slug($item['title']);
+                            $catUrl = url('/' . $catSlug) . '/';
+                            $bsImg = !empty($item['image'])
+                            ? (\Illuminate\Support\Str::startsWith($item['image'], ['storage/', 'uploads/', 'images/'])
+                            ? $item['image']
+                            : 'storage/' . $item['image'])
+                            : 'uploads/Gift-Boxes.webp';
+                            @endphp
+                            <a href="{{ $catUrl }}" class="bs-card">
+                                <div class="bs-card__img-wrap">
+                                    <img src="{{ asset($bsImg) }}" alt="{{ $item['title'] }}" title="{{ $item['title'] }}"
+                                        onerror="this.src='https://placehold.co/300x300/dddddd/555555?text={{ urlencode($item['title']) }}'">
+                                </div>
+                                <span class="bs-card__title">{{ $item['title'] }}</span>
+                            </a>
+                            @endforeach
                         </div>
-                        <span class="bs-card__title">{{ $item['title'] }}</span>
-                    </a>
-                    @endforeach
+                    </div>
+                    <button type="button" class="bs-nav-btn bs-nav-next is-hidden" aria-label="Next best seller products">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
                 </div>
             </div>
         </section>
+
+        <script>
+            (function () {
+                var carousel = document.getElementById('bestSellerCarousel');
+                if (!carousel) return;
+
+                var viewport = carousel.querySelector('.best-seller-viewport');
+                var grid = carousel.querySelector('.best-seller-grid');
+                var prevBtn = carousel.querySelector('.bs-nav-prev');
+                var nextBtn = carousel.querySelector('.bs-nav-next');
+                if (!viewport || !grid || !prevBtn || !nextBtn) return;
+
+                var cards = grid.querySelectorAll('.bs-card');
+                var currentPage = 0;
+
+                function getCols() {
+                    var colsVal = parseInt(getComputedStyle(grid).getPropertyValue('--bs-cols'), 10);
+                    return (!isNaN(colsVal) && colsVal > 0) ? colsVal : 4;
+                }
+
+                function updateCarousel() {
+                    var cols = getCols();
+                    var totalPages = Math.max(1, Math.ceil(cards.length / cols));
+                    if (currentPage >= totalPages) {
+                        currentPage = totalPages - 1;
+                    }
+                    if (currentPage < 0) {
+                        currentPage = 0;
+                    }
+
+                    var styles = getComputedStyle(grid);
+                    var gap = parseFloat(styles.columnGap || styles.gap) || 24;
+                    var maxOffset = Math.max(0, grid.scrollWidth - viewport.clientWidth);
+                    var step = viewport.clientWidth + gap;
+                    var offset = (currentPage >= totalPages - 1)
+                        ? maxOffset
+                        : Math.min(currentPage * step, maxOffset);
+
+                    grid.style.transform = 'translateX(-' + offset + 'px)';
+
+                    var hasMultiple = totalPages > 1 && maxOffset > 1;
+                    prevBtn.classList.toggle('is-hidden', !hasMultiple || currentPage <= 0);
+                    nextBtn.classList.toggle('is-hidden', !hasMultiple || currentPage >= totalPages - 1);
+                }
+
+                prevBtn.addEventListener('click', function () {
+                    if (currentPage > 0) {
+                        currentPage--;
+                        updateCarousel();
+                    }
+                });
+
+                nextBtn.addEventListener('click', function () {
+                    var totalPages = Math.max(1, Math.ceil(cards.length / getCols()));
+                    if (currentPage < totalPages - 1) {
+                        currentPage++;
+                        updateCarousel();
+                    }
+                });
+
+                window.addEventListener('resize', updateCarousel);
+                window.addEventListener('load', updateCarousel);
+                updateCarousel();
+            })();
+        </script>
 
         <!-- ═══════════════════════════════════════
              SEE AND FEEL THE DIFFERENCE SECTION
@@ -2874,7 +3030,7 @@
             .wcc-desc {
                 text-align: justify;
                 font-family: 'DM Sans', sans-serif;
-                font-size: 0.875rem;
+                font-size: 1rem !important;
                 color: #000;
                 margin-bottom: 1.5625rem;
                 line-height: 1.5;
@@ -2951,7 +3107,7 @@
             .wcc-feature-desc {
                 text-align: justify;
                 font-family: 'DM Sans', sans-serif;
-                font-size: 0.8125rem;
+                font-size: 0.875rem !important;
                 color: #000;
                 line-height: 1.5;
                 margin: 0;
@@ -3124,7 +3280,7 @@
                 <div class="wcc-left">
                     <span class="wcc-title">The GoCustomBoxes Advantage
 </span>
-                    <p class="wcc-desc">GoCustomBoxes is the top packaging manufacturer in the USA. With 15 years of experience, we create impactful packaging that is detail-oriented and function-focused.  Join us if you want to get:<p>
+                    <p class="wcc-desc">GoCustomBoxes is the top packaging manufacturer in the USA. With 15 years of experience, we create impactful packaging that is detail-oriented and function-focused.  Join us if you want to get:</p>
 
                     <div class="wcc-collage">
                         <div class="wcc-col">
@@ -3182,7 +3338,7 @@
                         <span class="wcc-feature-title">Quality at Every Stage
 </span>
                         <p class="wcc-feature-desc">Customer satisfaction is our priority. We have a dedicated quality check team to supervise each box. We ensure every box has gone through a quality check before delivery.
-<p>
+</p>
                     </div>
 
                 </div>

@@ -5,7 +5,8 @@
             @php
                 $cardEmail = !empty($siteSettings['company_email']) ? $siteSettings['company_email'] : 'support@gocustomboxes.com';
                 $cardPhone = !empty($siteSettings['company_phone']) && $siteSettings['company_phone'] !== '0123456789' && $siteSettings['company_phone'] !== '1800-315-8441' ? $siteSettings['company_phone'] : '1-773-945-5230';
-                $cardAddress = !empty($siteSettings['company_address']) && !str_contains($siteSettings['company_address'], 'Montrose') ? $siteSettings['company_address'] : '1941 Waverly way Montgomery IL 60538';
+                $cardAddress = !empty($siteSettings['company_address']) && !str_contains($siteSettings['company_address'], 'Montrose') ? $siteSettings['company_address'] : '1941 Waverly Way, Montgomery, IL 60538, United States';
+                $cardAddress = strip_tags(preg_replace('/<br\s*\/?\s*>/i', ' ', $cardAddress));
                 $cleanPhone = preg_replace('/[^0-9+]/', '', $cardPhone);
                 $mapQuery = urlencode(strip_tags(str_replace(['<br>', '<br/>', '<br />'], ' ', $cardAddress)));
             @endphp
@@ -33,8 +34,8 @@
                         <img src="{{ asset('images/contact-address.webp') }}" alt="Address" width="19" height="27">
                     </div>
                     <div class="top-card-title">Address</div>
-                    <div class="top-card-text">
-                        {!! $cardAddress !!}
+                    <div class="top-card-text top-card-address">
+                        {{ $cardAddress }}
                     </div>
                 </a>
             </div>

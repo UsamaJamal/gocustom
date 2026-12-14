@@ -51,7 +51,7 @@
         color: #E0E0E0;
     }
     .pt-quote {
-        font-size: 0.875rem;
+        font-size: 16px !important;
         line-height: 1.6;
         color: #333;
         margin: 0;

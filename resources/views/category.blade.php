@@ -21,8 +21,8 @@
 
     /* Clothing Features Section */
     .clothing-features-section {
-        background-color: #FDF7E5; 
-        padding: 1rem 0;
+        background-color: #FDF7E5;
+        padding: 2rem 0 3rem;
         font-family: 'DM Sans', sans-serif;
     }
 
@@ -46,62 +46,73 @@
         line-height: 1.3;
     }
 
+    .clothing-features-desc {
+        max-width: 56rem;
+        margin: -0.5rem auto 0;
+        text-align: center;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: #111;
+    }
+
+    .clothing-features-desc p {
+        margin: 0 0 0.75rem;
+    }
+
+    .clothing-features-desc p:last-child {
+        margin-bottom: 0;
+    }
+
+    .clothing-features-desc a {
+        color: var(--primary-color, #0B2240);
+        text-decoration: underline;
+        text-underline-offset: 0.15rem;
+        font-weight: 600;
+    }
+
     .mobile-br { display: none; }
     .desktop-br { display: block; }
 
     .clothing-features-columns {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-        gap: 5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
         max-width: 82rem;
-        margin: 0 auto;
+        margin: 1rem auto 0;
         width: 100%;
     }
 
-    .clothing-feature-column {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        min-width: 0;
+    .clothing-feature-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 4rem;
+        width: 100%;
     }
 
-    /* The two columns deliberately use different offsets so their items
-       stagger against one another instead of forming compressed rows. */
-    .clothing-feature-column--left > :nth-child(1) {
-        margin-top: clamp(5rem, 9vw, 8rem);
-        margin-bottom: clamp(4rem, 6vw, 5.5rem);
-    }
-
-    .clothing-feature-column--left > :nth-child(2) {
-        margin-bottom: clamp(5rem, 8vw, 7rem);
-    }
-
-    .clothing-feature-column--left > :nth-child(3) {
-        margin-bottom: clamp(4.5rem, 7vw, 6.5rem);
-    }
-
-    .clothing-feature-column--right > :nth-child(1) {
-        align-self: flex-end;
-        margin-bottom: clamp(5rem, 8vw, 7rem);
-    }
-
-    .clothing-feature-column--right > :nth-child(2) {
-        margin-bottom: clamp(6rem, 9vw, 8rem);
-    }
-
-    .clothing-feature-column--right > :nth-child(3) {
-        align-self: flex-end;
-        margin-bottom: clamp(5rem, 8vw, 7rem);
+    .clothing-feature-row--no-image {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .clothing-feature-mobile-stack { display: none; }
 
     .clothing-feature-text {
-        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         min-width: 0;
+        width: 100%;
         max-width: 36.25rem;
+        align-self: center;
+    }
+
+    .clothing-feature-row--even .clothing-feature-text {
+        justify-self: end;
+    }
+
+    .clothing-feature-row--odd .clothing-feature-text {
+        justify-self: start;
     }
 
     .clothing-feature-text h3 {
@@ -109,7 +120,7 @@
         font-size: 1.875rem;
         font-weight: 700;
         color: #111;
-        margin-bottom: 1.125rem;
+        margin: 0 0 1.125rem 0;
         line-height: 1.3;
     }
 
@@ -120,6 +131,10 @@
         color: #000;
         margin: 0;
         text-align: justify;
+    }
+
+    .clothing-feature-text p + p {
+        margin-top: 0.75rem;
     }
 
     .clothing-feature-text a,
@@ -136,15 +151,23 @@
     }
 
     .clothing-feature-image {
-        flex: 1 1 0;
         min-width: 0;
         max-width: 27rem;
         width: 100%;
         aspect-ratio: 1.16 / 1;
         border-radius: 1rem;
-        overflow: visible;
+        overflow: hidden;
         box-shadow: none;
         background-color: transparent;
+        align-self: center;
+    }
+
+    .clothing-feature-row--odd .clothing-feature-image {
+        justify-self: end;
+    }
+
+    .clothing-feature-row--even .clothing-feature-image {
+        justify-self: start;
     }
 
     .clothing-feature-image img {
@@ -243,9 +266,10 @@
 
     .category-hero-title {
         font-family: 'Open Sans', sans-serif;
-        font-size: 2.625rem;
-        font-weight: 800;
-        line-height: 1.15;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: 0;
         color: #111;
         margin-bottom: 1rem;
     }
@@ -422,7 +446,8 @@
         }
 
         .category-hero-title {
-            font-size: 1.75rem;
+            font-size: 1.375rem;
+            line-height: 1.25;
         }
         
         .boxes-grid {
@@ -536,7 +561,7 @@
         border-bottom: 0.1875rem solid transparent;
         font-family: 'Open Sans', sans-serif;
         font-weight: 700;
-        font-size: 0.8125rem;
+        font-size: 1rem !important;
         color: #111;
         cursor: pointer;
         transition: all 0.25s ease;
@@ -571,7 +596,7 @@
         flex-direction: row;
         gap: 1.25rem;
         width: max-content;
-        animation: marqueeTrain 30s linear infinite;
+        animation: marqueeTrain 60s linear infinite;
         padding-bottom: 0.625rem;
     }
     
@@ -627,7 +652,7 @@
 
     .custom-card .custom-card-title {
         font-family: 'Open Sans', sans-serif;
-        font-size: 0.875rem !important;
+        font-size: 1rem !important;
         font-weight: 600;
         color: var(--section-text-color);
         margin: 0;
@@ -676,7 +701,7 @@
             height: 2.75rem !important;
             min-height: 0 !important;
             padding: 0.625rem 1rem !important;
-            font-size: 0.875rem !important;
+            font-size: 1rem !important;
             font-weight: 700;
             text-align: center;
             white-space: nowrap !important;
@@ -726,7 +751,7 @@
         }
 
         .custom-card .custom-card-title {
-            font-size: 0.875rem !important;
+            font-size: 1rem !important;
             font-weight: 600;
             color: #111;
             text-align: center !important;
@@ -810,14 +835,28 @@
                     @if(!empty($category['feature_title']))
                         <h2 class="clothing-features-title">{{ $category['feature_title'] }}</h2>
                     @endif
+                    @if(!empty(trim(strip_tags((string) ($category['feature_description'] ?? '')))))
+                        <div class="clothing-features-desc">
+                            {!! \Illuminate\Support\Str::contains((string) $category['feature_description'], ['<p>', '<a', '<div', '<ul', '<ol', '<h']) ? $category['feature_description'] : '<p>' . nl2br(e($category['feature_description'])) . '</p>' !!}
+                        </div>
+                    @endif
 
                     <div class="clothing-features-columns">
-                        <div class="clothing-feature-column clothing-feature-column--left">
-                            @foreach($featureSections as $feature)
-                                @php
-                                    $featureImage = $feature['image'] ?? '';
-                                    $featureImagePath = \Illuminate\Support\Str::startsWith($featureImage, ['storage/', 'uploads/', 'images/']) ? $featureImage : 'storage/' . $featureImage;
-                                @endphp
+                        @foreach($featureSections as $feature)
+                            @php
+                                $featureImage = $feature['image'] ?? '';
+                                $featureImagePath = \Illuminate\Support\Str::startsWith($featureImage, ['storage/', 'uploads/', 'images/']) ? $featureImage : 'storage/' . $featureImage;
+                                $hasFeatureImage = !empty($featureImage);
+                                $featureDisplayTitle = !empty($feature['title']) ? $feature['title'] : ($category['title'] ?? '');
+                                if ($hasFeatureImage && empty($featureDisplayTitle)) {
+                                    $featureImgName = pathinfo(parse_url(asset($featureImagePath), PHP_URL_PATH), PATHINFO_FILENAME);
+                                    $cleanName = preg_replace('/-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i', '', $featureImgName);
+                                    $cleanName = preg_replace('/-[0-9a-fA-F]{8,}/i', '', $cleanName);
+                                    $cleanName = preg_replace('/[-_]\d+$/', '', $cleanName);
+                                    $featureDisplayTitle = ucwords(trim(str_replace(['-', '_'], ' ', $cleanName)));
+                                }
+                            @endphp
+                            <div class="clothing-feature-row {{ $loop->odd ? 'clothing-feature-row--odd' : 'clothing-feature-row--even' }}{{ $hasFeatureImage ? '' : ' clothing-feature-row--no-image' }}">
                                 @if($loop->odd)
                                     <div class="clothing-feature-text">
                                         @if(!empty($feature['title']))<h3>{{ $feature['title'] }}</h3>@endif
@@ -825,45 +864,17 @@
                                             {!! \Illuminate\Support\Str::contains($feature['description'], ['<p>', '<a', '<div']) ? $feature['description'] : '<p>' . nl2br($feature['description']) . '</p>' !!}
                                         @endif
                                     </div>
-                                @elseif(!empty($featureImage))
-                                    @php
-                                        $featureDisplayTitle = !empty($feature['title']) ? $feature['title'] : ($category['title'] ?? '');
-                                        if (empty($featureDisplayTitle)) {
-                                            $featureImgName = pathinfo(parse_url(asset($featureImagePath), PHP_URL_PATH), PATHINFO_FILENAME);
-                                            $cleanName = preg_replace('/-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i', '', $featureImgName);
-                                            $cleanName = preg_replace('/-[0-9a-fA-F]{8,}/i', '', $cleanName);
-                                            $cleanName = preg_replace('/[-_]\d+$/', '', $cleanName);
-                                            $featureDisplayTitle = ucwords(trim(str_replace(['-', '_'], ' ', $cleanName)));
-                                        }
-                                    @endphp
-                                    <div class="clothing-feature-image">
-                                        <img src="{{ asset($featureImagePath) }}" alt="{{ $featureDisplayTitle }}" title="{{ $featureDisplayTitle }}" loading="lazy">
-                                    </div>
-                                @endif
-                            @endforeach
-                        </div>
-
-                        <div class="clothing-feature-column clothing-feature-column--right">
-                            @foreach($featureSections as $feature)
-                                @php
-                                    $featureImage = $feature['image'] ?? '';
-                                    $featureImagePath = \Illuminate\Support\Str::startsWith($featureImage, ['storage/', 'uploads/', 'images/']) ? $featureImage : 'storage/' . $featureImage;
-                                @endphp
-                                @if($loop->odd && !empty($featureImage))
-                                    @php
-                                        $featureDisplayTitle = !empty($feature['title']) ? $feature['title'] : ($category['title'] ?? '');
-                                        if (empty($featureDisplayTitle)) {
-                                            $featureImgName = pathinfo(parse_url(asset($featureImagePath), PHP_URL_PATH), PATHINFO_FILENAME);
-                                            $cleanName = preg_replace('/-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i', '', $featureImgName);
-                                            $cleanName = preg_replace('/-[0-9a-fA-F]{8,}/i', '', $cleanName);
-                                            $cleanName = preg_replace('/[-_]\d+$/', '', $cleanName);
-                                            $featureDisplayTitle = ucwords(trim(str_replace(['-', '_'], ' ', $cleanName)));
-                                        }
-                                    @endphp
-                                    <div class="clothing-feature-image">
-                                        <img src="{{ asset($featureImagePath) }}" alt="{{ $featureDisplayTitle }}" title="{{ $featureDisplayTitle }}" loading="lazy">
-                                    </div>
-                                @elseif($loop->even)
+                                    @if($hasFeatureImage)
+                                        <div class="clothing-feature-image">
+                                            <img src="{{ asset($featureImagePath) }}" alt="{{ $featureDisplayTitle }}" title="{{ $featureDisplayTitle }}" loading="lazy">
+                                        </div>
+                                    @endif
+                                @else
+                                    @if($hasFeatureImage)
+                                        <div class="clothing-feature-image">
+                                            <img src="{{ asset($featureImagePath) }}" alt="{{ $featureDisplayTitle }}" title="{{ $featureDisplayTitle }}" loading="lazy">
+                                        </div>
+                                    @endif
                                     <div class="clothing-feature-text">
                                         @if(!empty($feature['title']))<h3>{{ $feature['title'] }}</h3>@endif
                                         @if(!empty($feature['description']))
@@ -871,8 +882,8 @@
                                         @endif
                                     </div>
                                 @endif
-                            @endforeach
-                        </div>
+                            </div>
+                        @endforeach
                     </div>
 
                     <div class="clothing-feature-mobile-stack">

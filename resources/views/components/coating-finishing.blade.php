@@ -125,7 +125,7 @@
         border-bottom: 0.1875rem solid transparent;
         font-family: 'Open Sans', sans-serif;
         font-weight: 700;
-        font-size: 0.8125rem;
+        font-size: 1rem !important;
         color: #111;
         cursor: pointer;
         transition: all 0.25s ease;
@@ -165,7 +165,7 @@
         flex-direction: row;
         gap: 1.25rem;
         width: max-content;
-        animation: marqueeTrain 20s linear infinite;
+        animation: marqueeTrain 60s linear infinite;
         padding-bottom: 0.625rem;
         will-change: transform;
         transform: translate3d(0, 0, 0);
@@ -252,7 +252,7 @@
 
     .custom-card .custom-card-title {
         font-family: 'Open Sans', sans-serif;
-        font-size: 0.875rem !important;
+        font-size: 1rem !important;
         font-weight: 600;
         color: var(--section-text-color);
         margin: 0;
@@ -309,7 +309,7 @@
             height: 2.75rem !important;
             min-height: 0 !important;
             padding: 0.625rem 1.25rem !important;
-            font-size: 0.8125rem !important;
+            font-size: 1rem !important;
             font-weight: 700;
             text-align: center;
             white-space: nowrap !important;
@@ -330,7 +330,7 @@
             gap: 0.75rem !important;
             width: max-content !important;
             padding-bottom: 0.625rem !important;
-            animation: marqueeTrainMobile 22s linear infinite;
+            animation: marqueeTrainMobile 60s linear infinite;
             will-change: transform;
             -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
@@ -382,7 +382,7 @@
         }
 
         .custom-card .custom-card-title {
-            font-size: 0.875rem !important;
+            font-size: 1rem !important;
             font-weight: 600;
             color: #111;
             text-align: center !important;
@@ -428,7 +428,7 @@
 
             <!-- Right Content Grid: Pre-rendered in HTML for Instant Mobile Loading -->
             <div class="customize-content">
-                <div class="customize-grid" style="animation-duration: {{ $totalBase * 2 }}s;">
+                <div class="customize-grid" style="animation-duration: 60s;">
                     @foreach($initialMarqueeCards as $idx => $card)
                         <div class="custom-card{{ $idx >= $totalBase ? ' clone-card' : '' }}" style="opacity: 1;">
                             <div class="custom-img-wrapper">
@@ -581,7 +581,7 @@
                     // Duplicate base HTML for seamless marquee
                     grid.innerHTML = baseHTML + baseHTML;
 
-                    grid.style.animationDuration = (totalBaseCards * 2) + "s";
+                    grid.style.animationDuration = "60s";
 
                     const children = Array.from(grid.children);
                     const halfLength = children.length / 2;

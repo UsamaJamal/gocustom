@@ -51,8 +51,9 @@
             align-items: center;
             cursor: pointer;
             font-family: 'DM Sans', sans-serif;
-            font-weight: 500;
-            font-size: 0.9375rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.4;
             color: var(--primary-color, #000);
             text-align: left;
         }
@@ -90,7 +91,8 @@
         .faq-mobile-section .tf-accordion-content-inner {
             padding-top: 1.5rem;
             padding-bottom: 1.25rem;
-            font-size: 0.9062rem;
+            font-size: 1rem !important;
+            font-weight: 400;
             line-height: 1.5;
             color: #000;
             text-align: justify;

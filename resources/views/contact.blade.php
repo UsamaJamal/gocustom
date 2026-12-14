@@ -91,6 +91,7 @@
         }
 
         /* Hero Section */
+        .contact-page .about-hero-content p { font-size: 16px; }
         .contact-hero {
             background-image:
                 linear-gradient(110deg, rgba(11,34,64,.82) 0%, rgba(11,34,64,.58) 48%, rgba(11,34,64,.76) 100%),
@@ -176,7 +177,7 @@
         .contact-form-box > p {
             text-align: center;
             color: #000;
-            font-size: 0.875rem;
+            font-size: 16px;
             line-height: 1.6;
             margin-bottom: 1.875rem;
             max-width: 31.25rem;
@@ -297,8 +298,8 @@
             align-items: flex-start;
             gap: 0.9375rem;
             margin-bottom: 1.5625rem;
-            width: 19.125rem;
-            height: 5.625rem;
+            max-width: 19.125rem;
+            min-height: 5.625rem;
         }
 
         .info-icon {
@@ -316,14 +317,14 @@
 
         .info-content h4 {
             margin: 0 0 0.3125rem 0;
-            font-size: 0.9375rem;
+            font-size: 16px;
             font-weight: 600;
             color: #fff;
         }
 
         .info-content p, .info-content a {
             margin: 0;
-            font-size: 0.8125rem;
+            font-size: 16px;
             color: #B4C0CB;
             text-decoration: none;
             line-height: 1.5;
@@ -335,7 +336,7 @@
         }
 
         .social-media-title {
-            font-size: 0.9375rm;
+            font-size: 16px;
             font-weight: 600;
             margin: 1.25rem 0 0.9375rem 0;
             color: #fff;
@@ -581,9 +582,10 @@
                             <div class="info-content">
                                 <h4>Office</h4>
                                 @php
-                                    $rawAddress = $siteSettings['company_address'] ?? '1941 Waverly Way<br>Montgomery IL 60538';
+                                    $rawAddress = $siteSettings['company_address'] ?? '1941 Waverly Way, Montgomery, IL 60538, United States';
+                                    $plainAddress = trim(strip_tags(preg_replace('/<br\s*\/?\s*>/i', ' ', $rawAddress)));
                                 @endphp
-                                <p>{!! $rawAddress !!}</p>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($plainAddress) }}" target="_blank" rel="noopener noreferrer">{{ $plainAddress }}</a>
                             </div>
                         </div>
 

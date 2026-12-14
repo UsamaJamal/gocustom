@@ -10,7 +10,7 @@
         --topbar-bg: #0B2545;
         --section-text-color: #000000;
         --section-background: #FFFBF0;
-        --heading-h1-size: 32px;
+        --heading-h1-size: 2rem;
         --heading-h2-size: 24px;
         --heading-h3-size: 20px;
         --heading-h4-size: 18px;
@@ -19,7 +19,11 @@
     }
 
     body h1 {
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 700;
         font-size: var(--heading-h1-size) !important;
+        line-height: 1.25;
+        letter-spacing: 0;
     }
 
     body h2 {
@@ -55,7 +59,7 @@
     /* Global mobile heading sizes — desktop values are too large on phones */
     @media (max-width: 48rem) {
         :root {
-            --heading-h1-size: 28px;
+            --heading-h1-size: 1.375rem;
             --heading-h2-size: 24px;
             --heading-h3-size: 20px;
             --heading-h4-size: 1.125rem;
@@ -66,7 +70,7 @@
 
     @media (max-width: 30rem) {
         :root {
-            --heading-h1-size: 26px;
+            --heading-h1-size: 1.375rem;
             --heading-h2-size: 22px;
             --heading-h3-size: 19px;
         }
@@ -296,7 +300,7 @@
         border-radius: 0.375rem;
         text-decoration: none;
         font-weight: 600;
-        font-size: 0.9375rem;
+        font-size: 1rem;
         transition: background-color 0.3s, color 0.3s;
         text-align: center;
         display: flex;
@@ -1128,7 +1132,7 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
             
-            <a href="/request-quote/" class="get-quote-btn" style="background-color: var(--secondary-color); color: var(--primary-color); width: 9.0625rem; height: 3rem; padding: 0; border-radius: 0.25rem; text-decoration: none; font-weight: 700; font-size: 1rem; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; align-items: center; justify-content: center; box-shadow: none; white-space: nowrap;">Get a Quote</a>
+            <a href="/request-quote/" class="get-quote-btn" style="background-color: var(--secondary-color); color: var(--primary-color); width: 9.0625rem; height: 3rem; padding: 0; border-radius: 0.25rem; text-decoration: none; font-weight: 700; font-size: 16px; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; align-items: center; justify-content: center; box-shadow: none; white-space: nowrap;">Get a Quote</a>
             
             <button class="mobile-menu-btn" onclick="toggleMobileMenu()" style="display: none; background: none; border: none; color: var(--primary-color);">
                 <svg width="16" height="12" viewBox="0 0 16 12" fill="var(--primary-color)"><rect x="0" y="0" width="16" height="2"/><rect x="0" y="5" width="16" height="2"/><rect x="0" y="10" width="16" height="2"/></svg>

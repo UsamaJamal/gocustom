@@ -155,10 +155,11 @@
 
         /* Title & Meta */
         .article-title {
-            font-family: var(--font-heading); /* Or 'Plus Jakarta Sans' if added, but var(--font-heading) is fine */
+            font-family: 'Open Sans', sans-serif;
             font-size: 2rem;
             font-weight: 700;
-            line-height: 2.5rem;
+            line-height: 1.25;
+            letter-spacing: 0;
             margin: 0 0 0.9375rem 0;
             color: #111;
             text-align: justify;
@@ -312,7 +313,7 @@
             justify-content: center;
             border-radius: 0.5rem;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 16px;
             white-space: nowrap;
             text-decoration: none;
             transition: background 0.3s;
@@ -569,8 +570,8 @@
                 margin-bottom: 1.5625rem;
             }
             .article-title {
-                font-size: 1.625rem !important;
-                line-height: 2.125rem;
+                font-size: 1.375rem !important;
+                line-height: 1.25;
                 text-align: left;
                 width: 100%;
                 display: block;

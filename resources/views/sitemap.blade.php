@@ -45,7 +45,7 @@
         .breadcrumb { font-size: 0.75rem; color: #000; margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 1px; }
         .breadcrumb a { color: #000; text-decoration: none; }
         
-        .page-title { text-align: center; font-family: 'Open Sans', sans-serif; font-size: 2.25rem; font-weight: 800; margin-bottom: 3.75rem; }
+        .page-title { text-align: center; font-family: 'Open Sans', sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; margin-bottom: 3.75rem; }
         
         .sitemap-section { margin-bottom: 3.125rem; }
         .section-title { 
@@ -88,9 +88,9 @@
         @media (max-width: 61.9375rem) {
             .grid-3 { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 47.9375rem) {
+        @media (max-width: 48rem) {
             .grid-3, .grid-2 { grid-template-columns: 1fr; }
-            .page-title { font-size: 1.75rem; }
+            .page-title { font-size: 1.375rem !important; line-height: 1.25; }
         }
     </style>
 </head>

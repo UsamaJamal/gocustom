@@ -80,7 +80,7 @@
     }
 
     .tf-quote {
-        font-size: 0.9062rem;
+        font-size: 16px;
         line-height: 1.6;
         color: #000;
         margin-bottom: 1.25rem;
@@ -159,18 +159,21 @@
     .tf-accordion-btn {
         width: 100%;
         max-width: 35rem;
-        height: 3.3125rem;
+        min-height: 3.3125rem;
+        height: auto;
         background: transparent;
         border: none;
-        padding: 0;
+        padding: 0.75rem 0;
         position: relative;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 0.75rem;
         cursor: pointer;
         font-family: 'DM Sans', sans-serif;
-        font-weight: 500;
-        font-size: 1.125rem;
+        font-weight: 600;
+        font-size: 1.25rem;
+        line-height: 1.4;
         color: var(--primary-color, #000);
         text-align: left;
     }
@@ -206,7 +209,8 @@
     .tf-accordion-content-inner {
         padding-top: 1.5rem;
         padding-bottom: 1.25rem;
-        font-size: 0.9062rem;
+        font-size: 1rem !important;
+        font-weight: 400;
         line-height: 1.5;
         color: #000;
         text-align: justify;
@@ -273,7 +277,7 @@
             scroll-snap-align: start;
         }
         .tf-quote {
-            font-size: 0.875rem;
+            font-size: 16px;
             line-height: 1.6;
             margin-bottom: 1.125rem;
             text-align: left;

@@ -68,6 +68,12 @@
                 @endif
                 <input type="file" name="image" accept="image/*">
             </div>
+
+            <div class="field full">
+                <label>Home Card Description (2 Lines)</label>
+                <textarea name="card_description" rows="2" maxlength="500" style="min-height:4.25rem;" placeholder="Enter short 2-line description shown on home page industry cards...">{{ $v('card_description') }}</textarea>
+                <small style="display:block; margin-top:0.35rem; color:#6b7280;">Shown in 2 lines under the category title on the home page. Leave blank to fall back to the default description.</small>
+            </div>
         </div>
     </div>
     <div class="section">
@@ -155,9 +161,26 @@
         <h3>Category Sections</h3>
         <div class="form-grid">
             <div class="field full">
+                <label>Products Section Heading</label>
+                <input name="products_heading" value="{{ $v('products_heading') }}" placeholder="e.g. Explore Our Custom Bakery Boxes">
+                <small style="display:block; margin-top:0.375rem; color:#6b7280;">This heading appears above the products grid on the category page.</small>
+            </div>
+            <div class="field full">
+                <label>Products Section Description</label>
+                <textarea name="products_description" rows="3" placeholder="Enter a description for the products section...">{{ $v('products_description') }}</textarea>
+                <small style="display:block; margin-top:0.375rem; color:#6b7280;">This description appears below the products section heading on the category page.</small>
+            </div>
+            <div class="field full">
                 <label>Key Features Section Heading</label>
                 <input name="feature_title" value="{{ $v('feature_title') }}" placeholder="e.g. Key Packaging Features">
                 <small style="display:block; margin-top:0.375rem; color:#6b7280;">This heading appears above the image and text feature section on the category page.</small>
+            </div>
+            <div class="field full">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+                    <label style="margin:0;">Key Features Section Description <small style="font-weight:normal; color:#6b7280;">(2–3 lines with text formatting &amp; interlinking)</small></label>
+                    <button type="button" onclick="insertAnchorLink('feature_description_editor')" class="btn light" style="padding:0.15rem 0.5rem; font-size:0.75rem; line-height:1.2;" title="Insert Anchor Link"><i class="fa-solid fa-link"></i> Add Link</button>
+                </div>
+                <textarea id="feature_description_editor" name="feature_description" rows="3" style="min-height:5.5rem;" placeholder="Enter a short 2-3 line description below the Key Features heading...">{{ $v('feature_description') }}</textarea>
             </div>
         </div>
     </div>
@@ -370,6 +393,23 @@
                 branding: false,
                 promotion: false,
                 content_style: 'body { font-family:"DM Sans",sans-serif; font-size:0.875rem; line-height:1.6; }'
+            });
+
+            tinymce.init({
+                ...window.tinyMceUploadConfig,
+                selector: '#feature_description_editor',
+                height: 220,
+                plugins: 'code advlist autolink lists link image charmap preview anchor searchreplace visualblocks fullscreen insertdatetime media table help wordcount',
+                toolbar: 'undo redo | blocks | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link unlink image media table | code fullscreen preview',
+                block_formats: 'Paragraph=p; Heading 2=h2; Heading 3=h3; Heading 4=h4; Preformatted=pre',
+                branding: false,
+                promotion: false,
+                content_style: 'body { font-family:"DM Sans",sans-serif; font-size:0.9375rem; line-height:1.6; }',
+                setup: function (editor) {
+                    editor.on('change keyup blur', function () {
+                        editor.save();
+                    });
+                }
             });
 
             document.querySelectorAll('.feature-desc-editor').forEach(function(el) {

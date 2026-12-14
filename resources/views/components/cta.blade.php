@@ -99,7 +99,7 @@
         background: var(--primary-color);
         color: var(--secondary-color);
         font-family: 'DM Sans', sans-serif;
-        font-size: 0.875rem;
+        font-size: 16px;
         font-weight: 700;
         padding: 0.875rem 1.5rem;
         border-radius: 0.25rem;
@@ -212,7 +212,7 @@
             gap: 0.5rem;
             padding: 0.75rem 1.5rem;
             border-radius: 0.375rem;
-            font-size: 0.9375rem;
+            font-size: 16px;
             align-self: center;
             margin: 0 auto 2.1875rem;
         }

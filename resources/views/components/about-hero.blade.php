@@ -113,12 +113,13 @@
     }
     .about-hero-content h1 {
         font-family: 'Open Sans', sans-serif;
-        font-size: 3rem;
+        font-size: 2rem;
         font-weight: 700;
         margin: 0 0 1.25rem 0;
         padding: 0;
         color: #ffffff !important;
-        line-height: 1.2;
+        line-height: 1.25;
+        letter-spacing: 0;
     }
     .about-hero-content p {
         font-family: 'DM Sans', sans-serif;
@@ -145,7 +146,8 @@
             margin-top: 0;
         }
         .about-hero-content h1 {
-            font-size: 2.25rem;
+            font-size: 1.375rem !important;
+            line-height: 1.25;
         }
     }
 </style>

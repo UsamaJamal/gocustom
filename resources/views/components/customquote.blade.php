@@ -247,7 +247,7 @@
         border-radius: 0.375rem;
         padding: 0;
         height: 3.125rem;
-        font-size: 1rem;
+        font-size: 16px;
         font-weight: 700;
         font-family: 'Open Sans', sans-serif;
         width: 100%;

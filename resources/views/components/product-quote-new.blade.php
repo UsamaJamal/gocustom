@@ -77,7 +77,7 @@
     
     .pqn-header-text p {
         margin: 0;
-        font-size: 0.875rem;
+        font-size: 16px;
         color: #000;
         line-height: 1.5;
     }
@@ -164,7 +164,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1rem;
+        font-size: 16px;
         font-weight: 700;
         cursor: pointer;
         transition: background-color 0.2s ease;
@@ -212,8 +212,9 @@
     }
     
     .pqn-product-img {
-        width: 16rem;
-        height: 16rem;
+        width: 19rem;
+        max-width: 100%;
+        height: 19rem;
         object-fit: contain;
         margin-top: 3.75rem;
         margin-bottom: 1.875rem;
@@ -251,7 +252,7 @@
     }
     
     .pqn-feature-text {
-        font-size: 0.75rem;
+        font-size: 14px;
         font-weight: 700;
         color: #0A2240;
         line-height: 1.3;
@@ -406,7 +407,11 @@
         
         <!-- Right Sidebar Column -->
         <div class="pqn-sidebar-col">
-            <img src="{{ asset('uploads/get-sample-kit.webp') }}" alt="Request A Sample Kit" class="pqn-product-img">
+            @php
+                $sampleKitImage = $product['sample_kit_image'] ?? null;
+                $sampleKitImage = $sampleKitImage ? (\Illuminate\Support\Str::startsWith($sampleKitImage, ['storage/', 'uploads/', 'images/']) ? $sampleKitImage : 'storage/' . $sampleKitImage) : 'uploads/get-sample-kit.webp';
+            @endphp
+            <img src="{{ asset($sampleKitImage) }}" alt="Request A Sample Kit" class="pqn-product-img" onerror="this.onerror=null; this.src='{{ asset('uploads/get-sample-kit.webp') }}';">
             
             <div class="pqn-features-grid">
                 <div class="pqn-feature-card">
