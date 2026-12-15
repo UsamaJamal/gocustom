@@ -2727,12 +2727,10 @@
     <!-- SEO Content Section -->
     @php
         $productContentHtml = trim($product['long_description'] ?? '');
-        if ($productContentHtml === '') {
-            $productContentHtml = app(\App\Http\Controllers\AdminHomepageController::class)->loadSettings()['content_section'] ?? '';
-        }
-        $settings = ['content_section' => $productContentHtml];
     @endphp
-    @include('components.content')
+    @if($productContentHtml !== '')
+        @include('components.content', ['settings' => ['content_section' => $productContentHtml]])
+    @endif
 
     <!-- FAQs Section -->
     @include('components.product-faq', ['displayFaqs' => $faqs])
