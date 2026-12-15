@@ -195,6 +195,7 @@
 
         /* Main Content */
         .main-content {
+            min-width: 0;
             font-family: 'Inter', sans-serif;
             font-size: 1rem;
             font-weight: 400;
@@ -202,6 +203,16 @@
             line-height: 1.875rem;
             letter-spacing: 0;
             text-align: justify;
+        }
+
+        /* Keep editor-inserted images and their captions inside the article column. */
+        .article-body figure {
+            box-sizing: border-box;
+            max-width: 100% !important;
+        }
+        .article-body img {
+            max-width: 100% !important;
+            height: auto !important;
         }
 
         .main-content h1,
@@ -737,7 +748,7 @@
                 @endif
 
                 @if(!empty($blog['content']))
-                    {!! $blog['content'] !!}
+                    <div class="article-body">{!! $blog['content'] !!}</div>
                 @endif
 
                 <!-- CTA Banner -->
