@@ -21,6 +21,9 @@ class TcbCrmLead
             return isset($data[$key]) && !is_array($data[$key]) ? trim((string) $data[$key]) : '';
         };
 
+        // Copy the uploaded artwork to a public folder so the CRM lead can show/download the real file.
+        $artworkUrl = self::storeArtwork($data);
+
         self::send([
             'name' => $get('name'),
             'email' => $get('email'),
@@ -36,6 +39,7 @@ class TcbCrmLead
             'coating' => $get('paper_coating'),
             'message' => $get('message'),
             'subject' => 'Quote Request - Go Custom Boxes',
+            'file_url' => $artworkUrl,
             'details' => [
                 'Paper stock' => $get('material') ? $get('paper_stock') : '',
                 'CAD sample' => $get('cad_sample'),
@@ -49,6 +53,49 @@ class TcbCrmLead
                 'Reference' => $get('quote_ref'),
             ],
         ]);
+    }
+
+    /**
+     * Copy an uploaded artwork file (saved by the form controller) under the public web root and return
+     * its full URL, or null. Never throws - a failure just means the lead carries the file name only.
+     */
+    private static function storeArtwork(array $data)
+    {
+        try {
+            $rel = isset($data['quote_file_path']) ? ltrim(trim((string) $data['quote_file_path']), '/') : '';
+            if ($rel === '') {
+                return null;
+            }
+            $src = null;
+            foreach ([storage_path('app/' . $rel), storage_path('app/public/' . $rel)] as $cand) {
+                if (is_file($cand)) { $src = $cand; break; }
+            }
+            if ($src === null) {
+                return null;
+            }
+            $dir = public_path('crm_artwork');
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0755, true);
+            }
+            if (!is_dir($dir) || !is_writable($dir)) {
+                Log::warning('TCB CRM artwork folder is not writable: ' . $dir);
+                return null;
+            }
+            $origName = isset($data['quote_file_name']) ? (string) $data['quote_file_name'] : $rel;
+            $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+            $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'pdf', 'ai', 'eps', 'psd', 'svg', 'tif', 'tiff'];
+            if ($ext === '' || !in_array($ext, $allowed, true)) {
+                $ext = 'dat';
+            }
+            $name = 'aw_' . date('Ymd_His') . '_' . substr(md5(uniqid('', true)), 0, 10) . '.' . $ext;
+            if (!@copy($src, $dir . '/' . $name)) {
+                return null;
+            }
+            return rtrim((string) config('app.url'), '/') . '/crm_artwork/' . $name;
+        } catch (\Throwable $e) {
+            Log::warning('TCB CRM artwork could not be stored: ' . $e->getMessage());
+            return null;
+        }
     }
 
     /** A Contact Us message: the validated fields of FormSubmitController::submitContact. */
@@ -147,6 +194,7 @@ class TcbCrmLead
             'stock' => self::text(isset($lead['stock']) ? $lead['stock'] : null, 255),
             'color' => self::text(isset($lead['color']) ? $lead['color'] : null, 255),
             'coating' => self::text(isset($lead['coating']) ? $lead['coating'] : null, 255),
+            'file_url' => self::text(isset($lead['file_url']) ? $lead['file_url'] : null, 2048),
             'message' => $message !== '' ? mb_substr($message, 0, 10000) : null,
             'subject' => self::text(isset($lead['subject']) ? $lead['subject'] : null, 255),
             'website' => self::text(config('services.tcb_crm.website'), 255),
