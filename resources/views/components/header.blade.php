@@ -547,7 +547,7 @@
     .mega-menu--products .mega-menu-item { gap: 0.5625rem; }
     .mega-menu--products .mega-menu-icon,
     .mega-menu--products .mega-menu-icon img { width: 2.625rem; height: 2.625rem; }
-    .mega-menu--products .mega-menu-icon img { border-radius: 0.1875rem; object-fit: cover; }
+    .mega-menu--products .mega-menu-icon img { border-radius: 0.1875rem; object-fit: contain; }
 
     .mega-menu.mega-menu--resources {
         width: 15.625rem;
@@ -639,7 +639,7 @@
         opacity: 1 !important;
         visibility: visible !important;
     }
-    .custom-boxes-dropdown img { width:3rem; height:3rem; flex:0 0 3rem; object-fit:cover; border-radius:0.3125rem; background:#eee; }
+    .custom-boxes-dropdown img { width:3rem; height:3rem; flex:0 0 3rem; object-fit:contain; border-radius:0.3125rem; background:#eee; }
 
     .mega-menu-footer-left {
         display: flex;
@@ -1128,7 +1128,7 @@
         </ul>
         
         <div class="header-right-actions" style="display: flex; align-items: center; gap: 1.5rem; flex-shrink: 0; margin-left: 1.875rem;">
-            <button class="search-trigger-btn" style="background: none; border: none; cursor: pointer; color: var(--primary-color); padding: 0; display: flex; align-items: center;" onclick="const sf = document.getElementById('desktopSearchForm'); sf.style.display = (sf.style.display === 'none' || sf.style.display === '') ? 'block' : 'none';">
+            <button type="button" class="search-trigger-btn" style="background: none; border: none; cursor: pointer; color: var(--primary-color); padding: 0; display: flex; align-items: center;" onmousedown="event.preventDefault()" onclick="toggleDesktopSearch()">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
             
@@ -1553,6 +1553,20 @@
         document.getElementById('mobileSidebar').classList.toggle('active');
         document.getElementById('mobileOverlay').classList.toggle('active');
         document.body.style.overflow = document.getElementById('mobileSidebar').classList.contains('active') ? 'hidden' : '';
+    }
+
+    function toggleDesktopSearch() {
+        const dropdown = document.getElementById('desktopSearchForm');
+        if (!dropdown) return;
+
+        if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+            dropdown.style.display = 'block';
+            const searchInput = dropdown.querySelector('input');
+            // Run after the icon's click default action so it cannot steal focus back.
+            window.setTimeout(() => searchInput?.focus({ preventScroll: true }), 0);
+        } else {
+            dropdown.style.display = 'none';
+        }
     }
 
     function toggleMobileSearch() {

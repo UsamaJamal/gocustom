@@ -120,7 +120,7 @@
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
                                     <label class="form-label" style="font-size: 0.8125rem;">Answer</label>
-                                    <textarea name="answers[0][]" class="form-input" rows="2" placeholder="Enter Answer"></textarea>
+                                    <textarea name="answers[0][]" class="faq-answer-editor form-input" rows="2" placeholder="Enter Answer"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -145,7 +145,7 @@
                                         </div>
                                         <div class="form-group" style="margin-bottom: 0;">
                                             <label class="form-label" style="font-size: 0.8125rem;">Answer</label>
-                                            <textarea name="answers[{{ $index }}][]" class="form-input" rows="2" placeholder="Enter Answer"></textarea>
+                                            <textarea name="answers[{{ $index }}][]" class="faq-answer-editor form-input" rows="2" placeholder="Enter Answer"></textarea>
                                         </div>
                                     </div>
                                 @else
@@ -158,7 +158,7 @@
                                             </div>
                                             <div class="form-group" style="margin-bottom: 0;">
                                                 <label class="form-label" style="font-size: 0.8125rem;">Answer</label>
-                                                <textarea name="answers[{{ $index }}][]" class="form-input" rows="2" placeholder="Enter Answer">{{ $faq['answer'] ?? '' }}</textarea>
+                                                <textarea name="answers[{{ $index }}][]" class="faq-answer-editor form-input" rows="2" placeholder="Enter Answer">{{ $faq['answer'] ?? '' }}</textarea>
                                             </div>
                                         </div>
                                     @endforeach
@@ -203,7 +203,7 @@
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" style="font-size: 0.8125rem;">Answer</label>
-                            <textarea name="answers[${currentIndex}][]" class="form-input" rows="2" placeholder="Enter Answer"></textarea>
+                            <textarea name="answers[${currentIndex}][]" class="faq-answer-editor form-input" rows="2" placeholder="Enter Answer"></textarea>
                         </div>
                     </div>
                 </div>
@@ -224,7 +224,7 @@
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label" style="font-size: 0.8125rem;">Answer</label>
-                    <textarea name="answers[${index}][]" class="form-input" rows="2" placeholder="Enter Answer"></textarea>
+                    <textarea name="answers[${index}][]" class="faq-answer-editor form-input" rows="2" placeholder="Enter Answer"></textarea>
                 </div>
             </div>
         `;

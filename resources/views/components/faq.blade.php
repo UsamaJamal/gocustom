@@ -335,8 +335,8 @@
                                     </span>
                                 </button>
 </h3>
-                                <div class="faq-answer">
-                                    <p>{{ $faq['answer'] ?? '' }}</p>
+                                <div class="faq-answer" style="white-space: pre-line;">
+                                    <div>{!! $faq['answer'] ?? '' !!}</div>
                                 </div>
                             </div>
                         @endforeach
@@ -397,7 +397,7 @@
                                 </span>
                             </button>
 </h3>
-                            <div class="faq-answer">
+                            <div class="faq-answer" style="white-space: pre-line;">
                                 <p>Yes, retail boxes can be fully customized in shape, size, and structure. Options
                                     include tuck-end, sleeve, magnetic closure, drawer, and die-cut window styles, each
                                     tailored to your product dimensions and branding.</p>

@@ -1026,7 +1026,7 @@
         .finishes-image-container img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             opacity: 1 !important;
             filter: none !important;
@@ -2770,7 +2770,7 @@
                     <div class="product-card">
                         <a href="{{ url('/' . $rpSlug) }}/" style="text-decoration:none; color:inherit;">
                             <div class="product-image">
-                                <img src="{{ asset($rpImg) }}" alt="{{ $rpImgCleanName }}" title="{{ $rpImgCleanName }}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://placehold.co/284x284/eeeeee/555555?text={{ urlencode($rpImgCleanName) }}'">
+                                <img src="{{ asset($rpImg) }}" alt="{{ $rpImgCleanName }}" title="{{ $rpImgCleanName }}" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.src='https://placehold.co/284x284/eeeeee/555555?text={{ urlencode($rpImgCleanName) }}'">
                             </div>
                             <span class="product-title">{{ $rp['title'] }}</span>
                         </a>

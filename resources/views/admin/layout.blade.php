@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.2/tinymce.min.js"></script>
     <style>
         :root{--primary:#FFB400;--primary-dark:#e6a200;--sidebar:#0B2240;--sidebar-soft:#15365f;--accent:#FFB400;--soft:#FFF3D3;--bg:#f8f6f0;--card:#fff;--text:#0B2240;--muted:#667085;--line:#e7e2d6;--shadow:0 0.5rem 1.875rem rgba(11,34,64,.07)}
         *{box-sizing:border-box}
@@ -67,6 +68,8 @@
         .field.full{grid-column:1/-1}
         .field label{font-weight:700}
         .field small{color:var(--muted)}
+        .faq-answer-field>div{width:100%;min-width:0}
+        .faq-answer-field .tox-tinymce{flex:1 1 0%;width:0!important;min-width:0}
         input,select,textarea{width:100%;border:1px solid #ddd8df;border-radius:0.5625rem;padding:0.75rem 0.8125rem;background:#fff;font:inherit;outline:none}
         input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 0.1875rem rgba(255,180,0,.18)}
         textarea{min-height:7.5rem;resize:vertical}
@@ -166,6 +169,36 @@
 
             return result.location;
         };
+
+        function initFaqAnswerEditors(root) {
+            if (typeof tinymce === 'undefined') return;
+            (root || document).querySelectorAll('textarea.faq-answer-editor').forEach(function (textarea) {
+                if (textarea.dataset.faqEditorReady === '1') return;
+                textarea.dataset.faqEditorReady = '1';
+                tinymce.init({
+                    ...window.tinyMceUploadConfig,
+                    target: textarea,
+                    height: 180,
+                    menubar: false,
+                    plugins: 'autolink link lists',
+                    toolbar: 'undo redo | bold italic underline | bullist numlist | link unlink',
+                    branding: false,
+                    promotion: false,
+                    content_style: 'body { font-family: sans-serif; font-size: 14px; line-height: 1.5; }'
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            initFaqAnswerEditors(document);
+            new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    mutation.addedNodes.forEach(function (node) {
+                        if (node.nodeType === 1) initFaqAnswerEditors(node);
+                    });
+                });
+            }).observe(document.body, { childList: true, subtree: true });
+        });
 
         // Ensure all TinyMCE instances (including Source Code <> edits) sync to their textareas before submit
         document.addEventListener('submit', function () {

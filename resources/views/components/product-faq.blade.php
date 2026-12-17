@@ -175,8 +175,8 @@
                         <span class="product-faq-icon" aria-hidden="true"></span>
                     </button>
                 </h3>
-                <div class="product-faq-answer">
-                    <p>{!! nl2br(e($faq['a'] ?? $faq['answer'] ?? '')) !!}</p>
+                <div class="product-faq-answer" style="white-space: pre-line;">
+                    <div>{!! ($faq['a'] ?? $faq['answer'] ?? '') !!}</div>
                 </div>
             </div>
             @endforeach

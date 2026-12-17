@@ -187,8 +187,8 @@
                                         <span class="faq-item-icon">+</span>
                                     </div>
                                 </h3>
-                                <div class="faq-item-body">
-                                    <p>{!! nl2br(e($faq['answer'])) !!}</p>
+                                <div class="faq-item-body" style="white-space: pre-line;">
+                                    <div>{!! $faq['answer'] ?? '' !!}</div>
                                 </div>
                             </div>
                         @endforeach

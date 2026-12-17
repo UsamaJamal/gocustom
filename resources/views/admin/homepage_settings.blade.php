@@ -349,7 +349,7 @@
                         </div>
                         <div class="field">
                             <label>Answer</label>
-                            <textarea name="faq_answers[]" rows="2" placeholder="Enter Answer...">{{ $faq['answer'] ?? '' }}</textarea>
+                            <textarea name="faq_answers[]" rows="2" placeholder="Enter Answer..." class="faq-answer-editor">{{ $faq['answer'] ?? '' }}</textarea>
                         </div>
                     </div>
                 @empty
@@ -363,7 +363,7 @@
                         </div>
                         <div class="field">
                             <label>Answer</label>
-                            <textarea name="faq_answers[]" rows="2" placeholder="Enter Answer..."></textarea>
+                            <textarea name="faq_answers[]" rows="2" placeholder="Enter Answer..." class="faq-answer-editor"></textarea>
                         </div>
                     </div>
                 @endforelse
@@ -481,7 +481,7 @@
             </div>
             <div class="field">
                 <label>Answer</label>
-                <textarea name="faq_answers[]" rows="2" placeholder="Enter Answer..."></textarea>
+                <textarea name="faq_answers[]" rows="2" placeholder="Enter Answer..." class="faq-answer-editor"></textarea>
             </div>
         `;
         container.appendChild(row);

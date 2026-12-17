@@ -173,7 +173,7 @@
     .clothing-feature-image img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         display: block;
         border-radius: 1rem;
     }
@@ -381,7 +381,7 @@
         width: 100%;
         height: 100%;
         display: block;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
         transition: transform 0.4s ease;
     }
@@ -636,7 +636,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
     }
 

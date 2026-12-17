@@ -94,7 +94,7 @@
             <h3 style="margin-bottom: 0;">Page FAQs</h3>
             <button type="button" onclick="addFaqRow()" class="btn light" style="padding: 0.375rem 0.75rem; font-size: 0.8125rem;"><i class="fa-solid fa-plus"></i> Add FAQ</button>
         </div>
-        <div class="form-grid" id="faqsContainer">
+        <div class="form-grid" id="faqsContainer" style="grid-template-columns: 1fr;">
             @php
                 $oldQuestions = old('faq_question');
                 $oldAnswers = old('faq_answer');
@@ -125,7 +125,7 @@
                 <div class="field faq-answer-field">
                     <label class="faq-a-label">Answer {{ $i + 1 }}</label>
                     <div style="display: flex; gap: 0.625rem; align-items: flex-start;">
-                        <textarea name="faq_answer[]" style="min-height:4.375rem; flex: 1;" placeholder="Enter answer">{{ $faq['answer'] ?? ($faq['a'] ?? '') }}</textarea>
+                        <textarea name="faq_answer[]" style="min-height:4.375rem; flex: 1;" placeholder="Enter answer" class="faq-answer-editor">{{ $faq['answer'] ?? ($faq['a'] ?? '') }}</textarea>
                         <button type="button" onclick="removeFaqRow(this)" style="background: none; border: none; color: #e74c3c; cursor: pointer; padding: 0.3125rem; margin-top: 0.3125rem; font-size: 1rem;" title="Remove FAQ"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
@@ -242,7 +242,7 @@
         aField.innerHTML = `
             <label class="faq-a-label">Answer ${newIndex}</label>
             <div style="display: flex; gap: 0.625rem; align-items: flex-start;">
-                <textarea name="faq_answer[]" style="min-height:4.375rem; flex: 1;" placeholder="Enter answer"></textarea>
+                <textarea name="faq_answer[]" style="min-height:4.375rem; flex: 1;" placeholder="Enter answer" class="faq-answer-editor"></textarea>
                 <button type="button" onclick="removeFaqRow(this)" style="background: none; border: none; color: #e74c3c; cursor: pointer; padding: 0.3125rem; margin-top: 0.3125rem; font-size: 1rem;" title="Remove FAQ"><i class="fa-solid fa-trash"></i></button>
             </div>
         `;

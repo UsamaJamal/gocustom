@@ -117,7 +117,7 @@
                         </svg>
                     </button>
                     <div class="tf-accordion-content">
-                        <div class="tf-accordion-content-inner">{!! nl2br(e(is_array($faq) ? ($faq['answer'] ?? '') : ($faq->answer ?? ''))) !!}</div>
+                        <div class="tf-accordion-content-inner" style="white-space: pre-line;">{!! is_array($faq) ? ($faq['answer'] ?? '') : ($faq->answer ?? '') !!}</div>
                     </div>
                 </div>
             @endforeach
