@@ -86,6 +86,8 @@ class FormSubmitController extends Controller
             );
         })->afterResponse();
 
+        \App\Services\TcbCrmLead::contact($validated); // also a lead in the TCB CRM
+
         if ($request->expectsJson()) {
             return response()->json(['success' => 'Thank you for contacting us! Your message has been sent successfully.']);
         }
@@ -169,6 +171,8 @@ class FormSubmitController extends Controller
                 'quote'
             );
         })->afterResponse();
+
+        \App\Services\TcbCrmLead::quote($validated); // also a lead in the TCB CRM
 
         if ($request->expectsJson()) {
             return response()->json(['success' => 'Quote submitted successfully!']);
