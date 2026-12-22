@@ -743,7 +743,17 @@
             return null;
         }
 
-        function syncInputsToSchema() {
+        function findRegularPrice(obj) {
+            if (!obj || typeof obj !== 'object') return null;
+            if (String(obj.priceType || '').includes('StrikethroughPrice') && obj.price !== undefined) return obj.price;
+            for (const child of Object.values(obj)) {
+                const found = findRegularPrice(child);
+                if (found !== null) return found;
+            }
+            return null;
+        }
+
+        function syncInputsToSchema(event) {
             const raw = schemaTextarea.value.trim();
             if (!raw) return;
 
@@ -774,11 +784,20 @@
             if (cleanPrice === '') cleanPrice = priceVal;
 
             if (parsed) {
-                if (ratingVal !== '') updateFieldRecursive(parsed, 'ratingValue', ratingVal);
-                if (reviewVal !== '') updateFieldRecursive(parsed, 'reviewCount', reviewVal);
-                if (priceVal !== '') {
-                    updateFieldRecursive(parsed, 'price', cleanPrice);
-                    updateFieldRecursive(parsed, 'priceRange', priceRangeVal);
+                if (event.target === ratingInput && ratingVal !== '') updateFieldRecursive(parsed, 'ratingValue', ratingVal);
+                if (event.target === reviewInput && reviewVal !== '') updateFieldRecursive(parsed, 'reviewCount', reviewVal);
+                if (event.target === priceInput && priceVal !== '') {
+                    function updateRegularPrice(value) {
+                        if (!value || typeof value !== 'object') return false;
+                        let found = false;
+                        if (String(value.priceType || '').includes('StrikethroughPrice') && value.price !== undefined) {
+                            value.price = cleanPrice;
+                            found = true;
+                        }
+                        Object.values(value).forEach(child => { if (updateRegularPrice(child)) found = true; });
+                        return found;
+                    }
+                    if (!updateRegularPrice(parsed)) updateFieldRecursive(parsed, 'price', cleanPrice);
                 }
                 const formatted = JSON.stringify(parsed, null, 2);
                 schemaTextarea.value = hasScriptTag
@@ -787,13 +806,13 @@
                 showSyncIndicator();
             } else {
                 let updated = raw;
-                if (ratingVal !== '') {
+                if (event.target === ratingInput && ratingVal !== '') {
                     updated = updated.replace(/("ratingValue"\s*:\s*)("[^"]*"|[0-9.]+)/gi, '$1' + JSON.stringify(ratingVal));
                 }
-                if (reviewVal !== '') {
+                if (event.target === reviewInput && reviewVal !== '') {
                     updated = updated.replace(/("reviewCount"\s*:\s*)("[^"]*"|[0-9]+)/gi, '$1' + JSON.stringify(reviewVal));
                 }
-                if (priceVal !== '') {
+                if (event.target === priceInput && priceVal !== '' && !/StrikethroughPrice/i.test(updated)) {
                     if (/("price"\s*:)/i.test(updated)) {
                         updated = updated.replace(/("price"\s*:\s*)("[^"]*"|[0-9.]+)/gi, '$1' + JSON.stringify(cleanPrice));
                     }
@@ -827,7 +846,7 @@
                     if (rc !== null) reviewInput.value = rc;
                 }
                 if (priceInput && !priceInput.value) {
-                    const p = findFieldRecursive(parsed, 'price') ?? findFieldRecursive(parsed, 'priceRange');
+                    const p = findRegularPrice(parsed) ?? findFieldRecursive(parsed, 'price') ?? findFieldRecursive(parsed, 'priceRange');
                     if (p !== null) {
                         const strP = String(p).trim();
                         priceInput.value = (/^\$[0-9]/.test(strP)) ? strP.substring(1) : strP;

@@ -88,13 +88,13 @@
 
     $schemaFaqEntities = collect($schemaFaqs)
         ->map(fn ($faq) => (array) $faq)
-        ->filter(fn ($faq) => !empty(trim((string)($faq['question'] ?? ''))) && !empty(trim((string)($faq['answer'] ?? ''))))
+        ->filter(fn ($faq) => !empty(trim((string)($faq['question'] ?? $faq['q'] ?? ''))) && !empty(trim((string)($faq['answer'] ?? $faq['a'] ?? ''))))
         ->map(fn ($faq) => [
             '@type' => 'Question',
-            'name' => trim(strip_tags((string)$faq['question'])),
+            'name' => trim(strip_tags((string)($faq['question'] ?? $faq['q']))),
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => trim(strip_tags((string)$faq['answer'])),
+                'text' => trim(strip_tags((string)($faq['answer'] ?? $faq['a']))),
             ],
         ])
         ->values()
@@ -115,7 +115,7 @@
     $hasCustomSchema = false;
     $customSchemaHtml = '';
 
-    if (!empty($schemaCustomRaw)) {
+    if (!empty($schemaCustomRaw) && empty($schemaProduct)) {
         if (is_array($schemaCustomRaw) && !empty($schemaCustomRaw)) {
             $customSchemaHtml = '<script type="application/ld+json">' . "\n" . json_encode(
                 $schemaCustomRaw,
@@ -167,99 +167,10 @@
                 $prodImages = [asset('uploads/Home-Banner.webp')];
             }
 
-            $productGraph = [
-                // 1. Product Entity
-                [
-                    '@type' => 'Product',
-                    '@id' => $schemaPageUrl . '#product',
-                    'name' => $prodTitle,
-                    'image' => $prodImages,
-                    'description' => $schemaPageDescription,
-                    'url' => $schemaPageUrl,
-                    'brand' => [
-                        '@type' => 'Brand',
-                        'name' => 'Go Custom Boxes',
-                    ],
-                    'aggregateRating' => [
-                        '@type' => 'AggregateRating',
-                        'ratingValue' => (string) (!empty($schemaProduct['rating_value']) ? $schemaProduct['rating_value'] : '4.9'),
-                        'reviewCount' => (string) (!empty($schemaProduct['review_count']) ? $schemaProduct['review_count'] : '54'),
-                    ],
-                    'offers' => [
-                        '@type' => 'Offer',
-                        'url' => $schemaPageUrl,
-                        'priceCurrency' => 'USD',
-                        'price' => (string) (!empty($schemaProduct['price']) ? ltrim($schemaProduct['price'], '$ ') : '0.10'),
-                        'availability' => 'https://schema.org/InStock',
-                        'seller' => [
-                            '@type' => 'Organization',
-                            'name' => 'Go Custom Boxes',
-                        ],
-                    ],
-                ],
-                // 2. LocalBusiness Entity
-                [
-                    '@context' => 'https://schema.org',
-                    '@type' => 'LocalBusiness',
-                    '@id' => $schemaPageUrl . '#business',
-                    'name' => $prodTitle . ': Food-Safe & Wholesale Packaging - Go Custom Boxes',
-                    'description' => $schemaPageDescription,
-                    'url' => $schemaPageUrl,
-                    'logo' => $schemaLogo,
-                    'image' => $prodImages[0] ?? asset('uploads/Home-Banner.webp'),
-                    'telephone' => $schemaPhone,
-                    'email' => 'support@gocustomboxes.com',
-                    'address' => $sharedAddress,
-                    'sameAs' => $sameAsSocials,
-                    'openingHours' => ['Mo-Su 00:00-23:59'],
-                    'paymentAccepted' => 'Credit Card, Visa, MasterCard, PayPal, Wire Transfer, Check',
-                    'priceRange' => !empty($schemaProduct['price']) ? (str_starts_with($schemaProduct['price'], '$') ? $schemaProduct['price'] : '$' . $schemaProduct['price']) : '$$',
-                    'serviceArea' => [
-                        '@type' => 'AdministrativeArea',
-                        'name' => 'United States',
-                    ],
-                    'department' => $customerSupportDept,
-                ],
-            ];
-
-            // 3. FAQPage (if FAQs exist)
-            if (!empty($schemaFaqEntities)) {
-                $productGraph[] = [
-                    '@context' => 'https://schema.org',
-                    '@type' => 'FAQPage',
-                    '@id' => $schemaPageUrl . '#faq',
-                    'mainEntity' => collect($schemaFaqEntities)->map(function ($faq, $index) use ($schemaPageUrl) {
-                        $faq['@id'] = $schemaPageUrl . '#q' . ($index + 1);
-                        return $faq;
-                    })->all(),
-                ];
-            }
-
-            // 4. BreadcrumbList
-            $productGraph[] = [
-                '@context' => 'https://schema.org',
-                '@type' => 'BreadcrumbList',
-                '@id' => $schemaPageUrl . '#breadcrumb',
-                'itemListElement' => [
-                    [
-                        '@type' => 'ListItem',
-                        'position' => 1,
-                        'name' => 'Home',
-                        'item' => $schemaSiteUrl . '/',
-                    ],
-                    [
-                        '@type' => 'ListItem',
-                        'position' => 2,
-                        'name' => $prodTitle,
-                        'item' => $schemaPageUrl,
-                    ],
-                ],
-            ];
-
-            $finalDefaultPayload = [
-                '@context' => 'https://schema.org',
-                '@graph' => $productGraph,
-            ];
+            $finalDefaultPayload = \App\Support\ProductSchema::build(
+                $schemaProduct, $schemaCustomRaw, $schemaPageUrl, $schemaSiteUrl,
+                $schemaPageDescription, $prodImages, $schemaFaqEntities
+            );
 
         } elseif (!empty($schemaCategory)) {
             // ==========================================
@@ -526,14 +437,8 @@
             ];
         }
     }
+    $schemaHtml = $hasCustomSchema ? $customSchemaHtml : ($finalDefaultPayload !== null
+        ? '<script type="application/ld+json">' . json_encode($finalDefaultPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>'
+        : '');
 @endphp
-@if($hasCustomSchema)
-{!! $customSchemaHtml !!}
-@elseif($finalDefaultPayload !== null)
-<script type="application/ld+json">
-{!! json_encode(
-    $finalDefaultPayload,
-    JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-) !!}
-</script>
-@endif
+{!! \App\Support\FaqSchema::separate($schemaHtml, $schemaFaqEntities, $schemaPageUrl) !!}

@@ -2,10 +2,12 @@
     // Hero banner at the top of the page, also the share image (og/twitter), with the same alt text.
     $faqHeroImage = 'uploads/faqs-go-custom-boxes.webp';
     $faqHeroImageAlt = 'faqs about go custom boxes';
+    $pageSchemaFaqs = collect($settings['faq_page_sections'] ?? [])->flatMap(fn ($section) => $section['faqs'] ?? [])->all();
 @endphp
 @include('components.htmlboilerplate', [
     'image' => $faqHeroImage,
     'imageAlt' => $faqHeroImageAlt,
+    'faqs' => $pageSchemaFaqs,
     'title' => 'Frequently Asked Questions | Go Custom Boxes',
     'metaDescription' => 'Get answers to frequently asked questions about custom printed boxes, ordering processes, turnaround times, and materials at Go Custom Boxes.',
     'metaKeywords' => 'custom boxes faqs, packaging questions, box ordering guide',

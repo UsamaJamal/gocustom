@@ -1,0 +1,321 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gocustomboxes.com/#organization",
+      "name": "Go Custom Boxes",
+      "url": "https://gocustomboxes.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gocustomboxes.com/uploads/header-logo.svg"
+      },
+      "sameAs": [
+        "https://www.facebook.com/GoCustomBoxesUSA",
+        "https://x.com/GoCustomBoxesUSA",
+        "https://www.instagram.com/gocustomboxesofficial/",
+        "https://www.linkedin.com/company/go-custom-boxes-usa/",
+        "https://www.youtube.com/@gocustomboxes7838",
+        "https://www.pinterest.com/gocustomboxesusa/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Support",
+        "telephone": "+1-773-945-5230",
+        "email": "support@gocustomboxes.com",
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "availableLanguage": [
+          "English"
+        ]
+      },
+      "hasMerchantReturnPolicy": {
+        "@id": "https://gocustomboxes.com/#merchant-return-policy"
+      },
+      "subOrganization": {
+        "@id": "https://gocustomboxes.com/#localbusiness"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://gocustomboxes.com/#localbusiness",
+      "name": "Go Custom Boxes",
+      "url": "https://gocustomboxes.com/",
+      "description": "Go Custom Boxes provides custom packaging solutions for businesses.",
+      "image": "https://gocustomboxes.com/uploads/custom-medicine-boxes.webp",
+      "logo": "https://gocustomboxes.com/uploads/header-logo.svg",
+      "telephone": "+1-773-945-5230",
+      "email": "support@gocustomboxes.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1941 Waverly Way",
+        "addressLocality": "Montgomery",
+        "addressRegion": "IL",
+        "postalCode": "60538",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.7238237,
+        "longitude": -88.40347
+      },
+      "hasMap": "https://www.google.com/maps/place/Go+Custom+Boxes/@41.7238237,-88.40347,19.63z/",
+      "parentOrganization": {
+        "@id": "https://gocustomboxes.com/#organization"
+      },
+      "sameAs": [
+        "https://www.facebook.com/GoCustomBoxesUSA",
+        "https://x.com/GoCustomBoxesUSA",
+        "https://www.instagram.com/gocustomboxesofficial/",
+        "https://www.linkedin.com/company/go-custom-boxes-usa/",
+        "https://www.youtube.com/@gocustomboxes7838",
+        "https://www.pinterest.com/gocustomboxesusa/"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "paymentAccepted": [
+        "Credit Card",
+        "Visa",
+        "MasterCard",
+        "Discover",
+        "American Express",
+        "PayPal",
+        "Wire Transfer",
+        "Check"
+      ],
+      "priceRange": "$$$",
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "department": {
+        "@type": "Organization",
+        "name": "Customer Support",
+        "url": "https://gocustomboxes.com/contact-us/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Customer Support",
+          "telephone": "+1-773-945-5230",
+          "email": "support@gocustomboxes.com",
+          "areaServed": {
+            "@type": "Country",
+            "name": "United States"
+          },
+          "availableLanguage": [
+            "English"
+          ]
+        }
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gocustomboxes.com/#website",
+      "url": "https://gocustomboxes.com/",
+      "name": "Go Custom Boxes",
+      "publisher": {
+        "@id": "https://gocustomboxes.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gocustomboxes.com/medicine-boxes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://gocustomboxes.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom Medicine Boxes",
+          "item": "https://gocustomboxes.com/medicine-boxes/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://gocustomboxes.com/medicine-boxes/#webpage",
+      "url": "https://gocustomboxes.com/medicine-boxes/",
+      "name": "Custom Medicine Boxes",
+      "isPartOf": {
+        "@id": "https://gocustomboxes.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://gocustomboxes.com/medicine-boxes/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://gocustomboxes.com/medicine-boxes/#product"
+      },
+      "publisher": {
+        "@id": "https://gocustomboxes.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "MerchantReturnPolicy",
+      "@id": "https://gocustomboxes.com/#merchant-return-policy",
+      "url": "https://gocustomboxes.com/return-policy/",
+      "applicableCountry": [
+        "US",
+        "AT",
+        "CA",
+        "GB",
+        "AU",
+        "NZ",
+        "AE",
+        "FR",
+        "DK",
+        "FI",
+        "SE"
+      ],
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 180,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    },
+    {
+      "@type": "Product",
+      "@id": "https://gocustomboxes.com/medicine-boxes/#product",
+      "name": "Custom Medicine Boxes",
+      "url": "https://gocustomboxes.com/medicine-boxes/",
+      "image": [
+        "https://gocustomboxes.com/uploads/custom-medicine-boxes.webp",
+        "https://gocustomboxes.com/uploads/medicine-boxes.webp",
+        "https://gocustomboxes.com/uploads/custom-printed-medicine-boxes.webp",
+        "https://gocustomboxes.com/uploads/medicine-packaging-boxes.webp"
+      ],
+      "description": "Order custom medicine boxes for prescription, OTC, and medical products. Keep medications secure, maintain freshness, and meet all regulatory standards.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Go Custom Boxes"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://gocustomboxes.com/medicine-boxes/#webpage"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": 4.8,
+        "reviewCount": 56,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://gocustomboxes.com/medicine-boxes/",
+        "price": "0.07",
+        "priceCurrency": "USD",
+        "validFrom": "2026-12-16",
+        "priceValidUntil": "2027-12-16",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@id": "https://gocustomboxes.com/#organization"
+        },
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "0.13",
+            "priceCurrency": "USD",
+            "priceType": "https://schema.org/StrikethroughPrice"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "0.07",
+            "priceCurrency": "USD",
+            "validFrom": "2026-12-16",
+            "validThrough": "2027-12-16"
+          }
+        ],
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "USD"
+          },
+          "shippingDestination": [
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "CA"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "GB"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "AU"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "NZ"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "FI"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "FR"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "DK"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "AE"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "SE"
+            },
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "AT"
+            }
+          ],
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 3,
+              "maxValue": 4,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@id": "https://gocustomboxes.com/#merchant-return-policy"
+        }
+      }
+    }
+  ]
+}

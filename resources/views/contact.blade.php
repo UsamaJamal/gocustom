@@ -54,6 +54,9 @@
     <meta name="twitter:image" content="{{ $contactShare['url'] }}">
     <meta name="twitter:image:alt" content="{{ $contactShare['alt'] }}">
 
+    @php
+        $faqs = !empty($contactPageMeta->faqs) ? (is_string($contactPageMeta->faqs) ? (json_decode($contactPageMeta->faqs, true) ?: []) : (array) $contactPageMeta->faqs) : [];
+    @endphp
     @include('components.canonical')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
