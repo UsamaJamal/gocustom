@@ -30,4 +30,13 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // TCB CRM: quote and contact inquiries are sent there as leads (App\Services\TcbCrmLead).
+    // Leave TCB_CRM_API_KEY empty in .env to switch it off.
+    'tcb_crm' => [
+        'url' => env('TCB_CRM_API_URL', 'https://tcbcrm.com'),
+        'key' => env('TCB_CRM_API_KEY'),
+        'website' => 'Go Custom Boxes',
+        'source' => 'Go Custom Boxes Website',
+    ],
+
 ];
