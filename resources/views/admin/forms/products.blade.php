@@ -399,14 +399,14 @@
                         <label style="font-size:0.85rem; font-weight:600; color:#475569;">Rating Value (★)</label>
                         <div style="display:flex; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden;">
                             <span style="padding:0.45rem 0.65rem; background:#f1f5f9; color:#eab308; font-size:0.95rem; border-right:1px solid #cbd5e1;">★</span>
-                            <input type="text" name="rating_value" id="schema_rating_value" value="{{ $v('rating_value') }}" placeholder="4.9" autocomplete="off" style="border:none; outline:none; flex:1; padding:0.45rem 0.65rem;">
+                            <input type="text" name="rating_value" id="schema_rating_value" value="{{ $v('rating_value') }}" placeholder="4.8" autocomplete="off" style="border:none; outline:none; flex:1; padding:0.45rem 0.65rem;">
                         </div>
                     </div>
                     <div class="field" style="margin:0;">
                         <label style="font-size:0.85rem; font-weight:600; color:#475569;">Review Count (💬)</label>
                         <div style="display:flex; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden;">
                             <span style="padding:0.45rem 0.65rem; background:#f1f5f9; color:#64748b; font-size:0.85rem; border-right:1px solid #cbd5e1;"><i class="fa-solid fa-comment-dots"></i></span>
-                            <input type="text" name="review_count" id="schema_review_count" value="{{ $v('review_count') }}" placeholder="54" autocomplete="off" style="border:none; outline:none; flex:1; padding:0.45rem 0.65rem;">
+                            <input type="text" name="review_count" id="schema_review_count" value="{{ $v('review_count') }}" placeholder="50" autocomplete="off" style="border:none; outline:none; flex:1; padding:0.45rem 0.65rem;">
                         </div>
                     </div>
                     <div class="field" style="margin:0;">
@@ -414,6 +414,19 @@
                         <div style="display:flex; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden;">
                             <span style="padding:0.45rem 0.65rem; background:#f1f5f9; color:#64748b; font-weight:700; font-size:0.9rem; border-right:1px solid #cbd5e1;">$</span>
                             <input type="text" name="price" id="schema_price" value="{{ $v('price') }}" placeholder="0.10" autocomplete="off" style="border:none; outline:none; flex:1; padding:0.45rem 0.65rem;">
+                        </div>
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label for="schema_sale_price" style="font-size:0.85rem; font-weight:600; color:#475569;">Sales Price (USD $)</label>
+                        <div style="display:flex; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden;">
+                            <span style="padding:0.45rem 0.65rem; background:#f1f5f9; color:#64748b; font-weight:700; font-size:0.9rem; border-right:1px solid #cbd5e1;">$</span>
+                            <input type="number" name="sale_price" id="schema_sale_price" value="{{ $v('sale_price') }}" placeholder="0.08" min="0" step="any" autocomplete="off" style="border:none; outline:none; flex:1; min-width:0; padding:0.45rem 0.65rem;">
+                        </div>
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label for="schema_sku" style="font-size:0.85rem; font-weight:600; color:#475569;">SKU</label>
+                        <div style="display:flex; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden;">
+                            <input type="text" name="sku" id="schema_sku" value="{{ $v('sku') }}" maxlength="255" autocomplete="off" style="border:none; outline:none; flex:1; min-width:0; padding:0.45rem 0.65rem;">
                         </div>
                     </div>
                 </div>

@@ -94,7 +94,10 @@ class ProductSchema
         if (!self::present($regular)) {
             $regular = $product['price'] ?? null;
         }
-        $sale = $sale ?? ($product['sale_price'] ?? $product['sales_price'] ?? null);
+        $adminSale = $product['sale_price'] ?? $product['sales_price'] ?? null;
+        if (self::present($adminSale)) {
+            $sale = $adminSale;
+        }
         $regular = self::present($regular) ? ltrim(trim((string) $regular), '$ ') : '0.10';
         $sale = self::present($sale) ? ltrim(trim((string) $sale), '$ ') : '0.08';
         $rating = $existing['aggregateRating']['ratingValue'] ?? $product['rating_value'] ?? null;
@@ -163,6 +166,9 @@ class ProductSchema
                     $node['url'] = $pageUrl;
                     $node['image'] = $images;
                     $node['description'] = $description;
+                    if (self::present($product['sku'] ?? null)) {
+                        $node['sku'] = trim((string) $product['sku']);
+                    }
                     $node['mainEntityOfPage']['@id'] = $pageUrl . '#webpage';
                     $node['aggregateRating']['ratingValue'] = $rating;
                     $node['aggregateRating']['reviewCount'] = $count;

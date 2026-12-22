@@ -57,6 +57,34 @@ class ProductSchemaTest extends TestCase
         $this->assertSame('0.08', $node['offers']['price']);
     }
 
+    public function test_admin_sale_price_overrides_custom_schema_sale_and_blank_keeps_it(): void
+    {
+        $custom = ['@type' => 'Product', 'offers' => ['price' => '0.07', 'priceSpecification' => [
+            ['@type' => 'UnitPriceSpecification', 'price' => '0.13', 'priceType' => 'https://schema.org/StrikethroughPrice'],
+            ['@type' => 'UnitPriceSpecification', 'price' => '0.07'],
+        ]]];
+        $node = $this->node($this->build(['title' => 'Boxes', 'sale_price' => '0.06'], $custom), 'Product');
+        $this->assertSame('0.06', $node['offers']['price']);
+        $this->assertSame('0.06', $node['offers']['priceSpecification'][1]['price']);
+        $this->assertSame('0.13', $node['offers']['priceSpecification'][0]['price']);
+        $node = $this->node($this->build(['title' => 'Boxes', 'sale_price' => ''], $custom), 'Product');
+        $this->assertSame('0.07', $node['offers']['price']);
+    }
+
+    public function test_admin_values_and_blank_defaults_are_applied(): void
+    {
+        $node = $this->node($this->build(['title' => 'Boxes', 'price' => '0.25', 'sale_price' => '0.18', 'rating_value' => '4.6', 'review_count' => '84']), 'Product');
+        $this->assertSame('0.25', $node['offers']['priceSpecification'][0]['price']);
+        $this->assertSame('0.18', $node['offers']['price']);
+        $this->assertSame('4.6', $node['aggregateRating']['ratingValue']);
+        $this->assertSame('84', $node['aggregateRating']['reviewCount']);
+        $node = $this->node($this->build(['title' => 'Boxes', 'price' => '', 'sale_price' => '', 'rating_value' => '', 'review_count' => '']), 'Product');
+        $this->assertSame('0.10', $node['offers']['priceSpecification'][0]['price']);
+        $this->assertSame('0.08', $node['offers']['price']);
+        $this->assertSame('4.8', $node['aggregateRating']['ratingValue']);
+        $this->assertSame('50', $node['aggregateRating']['reviewCount']);
+    }
+
     public function test_product_view_renders_template_even_with_custom_schema(): void
     {
         $custom = json_encode(['@graph' => [
@@ -73,5 +101,30 @@ class ProductSchemaTest extends TestCase
         $this->assertSame('0.30', $product['offers']['priceSpecification'][0]['price']);
         $this->assertSame('0.08', $product['offers']['price']);
         $this->assertSame('Product video', $this->node($schema, 'VideoObject')['name']);
+    }
+
+    public function test_product_view_uses_product_name_description_and_admin_sku(): void
+    {
+        $custom = json_encode(['@type' => 'Product', 'name' => 'Old name', 'description' => 'Old description', 'sku' => 'OLD-SKU']);
+        $html = view('components.schemas', ['product' => [
+            'title' => 'Actual Boxes', 'meta_title' => 'Different SEO title',
+            'description' => '<p>Short &amp; useful description.</p>',
+            'meta_description' => 'Different SEO description', 'sku' => 'BOX-001', 'schema' => $custom,
+        ]])->render();
+        preg_match('~<script type="application/ld\+json">\s*(.*?)\s*</script>~s', $html, $match);
+        $product = $this->node(json_decode($match[1], true, 512, JSON_THROW_ON_ERROR), 'Product');
+        $this->assertSame('Actual Boxes', $product['name']);
+        $this->assertSame('Short & useful description.', $product['description']);
+        $this->assertSame('BOX-001', $product['sku']);
+        $this->assertSame('0.08', $product['offers']['price']);
+    }
+
+    public function test_empty_short_description_does_not_use_meta_description(): void
+    {
+        $html = view('components.schemas', ['product' => ['title' => 'Boxes', 'description' => '', 'meta_description' => 'SEO description']])->render();
+        preg_match('~<script type="application/ld\+json">\s*(.*?)\s*</script>~s', $html, $match);
+        $product = $this->node(json_decode($match[1], true, 512, JSON_THROW_ON_ERROR), 'Product');
+        $this->assertSame('', $product['description']);
+        $this->assertArrayNotHasKey('sku', $product);
     }
 }

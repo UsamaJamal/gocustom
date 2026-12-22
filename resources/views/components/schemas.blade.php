@@ -169,7 +169,8 @@
 
             $finalDefaultPayload = \App\Support\ProductSchema::build(
                 $schemaProduct, $schemaCustomRaw, $schemaPageUrl, $schemaSiteUrl,
-                $schemaPageDescription, $prodImages, $schemaFaqEntities
+                trim(html_entity_decode(strip_tags((string) ($schemaProduct['description'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8')),
+                $prodImages, $schemaFaqEntities
             );
 
         } elseif (!empty($schemaCategory)) {
