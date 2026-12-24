@@ -191,6 +191,18 @@ class ProductSchemaTest extends TestCase
         $this->assertSame('US', $product['offers']['shippingDetails'][0]['shippingDestination']['addressCountry']);
     }
 
+    public function test_new_template_uses_its_return_policy_without_copying_example_product_details(): void
+    {
+        $schema = $this->build(['title' => 'Gift Boxes']);
+        $this->assertSame('https://schema.org/FullRefund', $this->node($schema, 'MerchantReturnPolicy')['refundType']);
+        $this->assertSame('Description', $this->node($schema, 'WebPage')['description']);
+        $this->assertSame(['https://example.com/uploads/header-logo.svg'], $this->node($schema, 'LocalBusiness')['image']);
+        $product = $this->node($schema, 'Product');
+        $this->assertArrayNotHasKey('sku', $product);
+        $this->assertSame('0.10', $product['offers']['priceSpecification'][0]['price']);
+        $this->assertSame('0.08', $product['offers']['price']);
+    }
+
     public function test_custom_product_review_is_preserved_without_copying_template_review(): void
     {
         $custom = ['@type' => 'Product', 'review' => [['@type' => 'Review', 'reviewBody' => 'Existing product review']]];

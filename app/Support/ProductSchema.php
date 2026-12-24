@@ -130,7 +130,7 @@ class ProductSchema
                     $node['@id'] = $businessId;
                     $node['url'] = $root;
                     $node['logo'] = $root . 'uploads/header-logo.svg';
-                    $node['image'] = $images;
+                    $node['image'] = [$root . 'uploads/header-logo.svg'];
                     $node['parentOrganization']['@id'] = $orgId;
                     $node['department']['url'] = $root . 'contact-us/';
                     break;
@@ -153,6 +153,7 @@ class ProductSchema
                     $node['@id'] = $pageUrl . '#webpage';
                     $node['url'] = $pageUrl;
                     $node['name'] = $title;
+                    $node['description'] = $description;
                     $node['isPartOf']['@id'] = $websiteId;
                     $node['breadcrumb']['@id'] = $pageUrl . '#breadcrumb';
                     $node['mainEntity']['@id'] = $pageUrl . '#product';
@@ -160,9 +161,9 @@ class ProductSchema
                     break;
                 case 'Product':
                     // Retain additional product properties supplied in an existing custom schema.
-                    // The template's category and review belong to its candy-box example only.
+                    // Product-specific example values must not carry over to other products.
                     $shippingDetails = $node['offers']['shippingDetails'] ?? null;
-                    unset($node['category'], $node['review']);
+                    unset($node['category'], $node['review'], $node['sku']);
                     $node = array_replace_recursive($existing, $node);
                     if ($shippingDetails !== null) {
                         $node['offers']['shippingDetails'] = $shippingDetails;
