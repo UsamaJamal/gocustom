@@ -85,7 +85,7 @@ class ProductSchemaTest extends TestCase
         $this->assertSame('50', $node['aggregateRating']['reviewCount']);
     }
 
-    public function test_product_view_renders_template_even_with_custom_schema(): void
+    public function test_product_view_uses_custom_schema_instead_of_default(): void
     {
         $custom = json_encode(['@graph' => [
             ['@type' => 'Product', 'aggregateRating' => ['ratingValue' => '4.5', 'reviewCount' => 63], 'offers' => ['price' => '0.30']],
@@ -96,20 +96,19 @@ class ProductSchemaTest extends TestCase
         $this->assertNotEmpty($match);
         $schema = json_decode($match[1], true, 512, JSON_THROW_ON_ERROR);
         $product = $this->node($schema, 'Product');
-        $this->assertSame('Example Boxes', $product['name']);
+        $this->assertArrayNotHasKey('name', $product);
         $this->assertSame('4.5', $product['aggregateRating']['ratingValue']);
-        $this->assertSame('0.30', $product['offers']['priceSpecification'][0]['price']);
-        $this->assertSame('0.08', $product['offers']['price']);
+        $this->assertSame('0.30', $product['offers']['price']);
+        $this->assertArrayNotHasKey('priceSpecification', $product['offers']);
         $this->assertSame('Product video', $this->node($schema, 'VideoObject')['name']);
     }
 
     public function test_product_view_uses_product_name_description_and_admin_sku(): void
     {
-        $custom = json_encode(['@type' => 'Product', 'name' => 'Old name', 'description' => 'Old description', 'sku' => 'OLD-SKU']);
         $html = view('components.schemas', ['product' => [
             'title' => 'Actual Boxes', 'meta_title' => 'Different SEO title',
             'description' => '<p>Short &amp; useful description.</p>',
-            'meta_description' => 'Different SEO description', 'sku' => 'BOX-001', 'schema' => $custom,
+            'meta_description' => 'Different SEO description', 'sku' => 'BOX-001',
         ]])->render();
         preg_match('~<script type="application/ld\+json">\s*(.*?)\s*</script>~s', $html, $match);
         $product = $this->node(json_decode($match[1], true, 512, JSON_THROW_ON_ERROR), 'Product');
@@ -119,6 +118,54 @@ class ProductSchemaTest extends TestCase
         $this->assertSame('0.08', $product['offers']['price']);
     }
 
+    public function test_admin_product_schema_replaces_default_and_page_faqs_stay_separate(): void
+    {
+        $custom = ['@context' => 'https://schema.org', '@graph' => [
+            ['@type' => 'Product', 'name' => 'Admin product', 'sku' => 'CUSTOM-1'],
+            ['@type' => 'FAQPage', 'mainEntity' => [['@type' => 'Question', 'name' => 'Old FAQ']]],
+        ]];
+        $html = view('components.schemas', [
+            'product' => ['title' => 'Product title', 'schema' => json_encode($custom)],
+            'faqs' => [['question' => 'Visible question?', 'answer' => 'Visible answer.']],
+        ])->render();
+        preg_match_all('~<script type="application/ld\+json">\s*(.*?)\s*</script>~s', $html, $matches);
+        $this->assertCount(2, $matches[1]);
+        $productSchema = json_decode($matches[1][0], true, 512, JSON_THROW_ON_ERROR);
+        $faqSchema = json_decode($matches[1][1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertCount(1, $productSchema['@graph']);
+        $this->assertSame('Admin product', $productSchema['@graph'][0]['name']);
+        $this->assertSame('CUSTOM-1', $productSchema['@graph'][0]['sku']);
+        $this->assertSame('FAQPage', $faqSchema['@type']);
+        $this->assertSame('Visible question?', $faqSchema['mainEntity'][0]['name']);
+        $this->assertSame('Visible answer.', $faqSchema['mainEntity'][0]['acceptedAnswer']['text']);
+        $this->assertStringNotContainsString('Old FAQ', $html);
+    }
+
+    public function test_full_admin_script_replaces_default_and_does_not_create_missing_faqs(): void
+    {
+        $schema = '<script type="application/ld+json">' . json_encode([
+            '@context' => 'https://schema.org', '@type' => 'Product', 'name' => 'Custom name',
+        ]) . '</script>';
+        $html = view('components.schemas', ['product' => ['title' => 'Boxes', 'schema' => $schema], 'faqs' => []])->render();
+        preg_match_all('~<script type="application/ld\+json">\s*(.*?)\s*</script>~s', $html, $matches);
+        $this->assertCount(1, $matches[1]);
+        $custom = json_decode($matches[1][0], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('Custom name', $custom['name']);
+        $this->assertArrayNotHasKey('@graph', $custom);
+        $this->assertStringNotContainsString('FAQPage', $html);
+    }
+
+    public function test_product_without_custom_schema_uses_product_default_not_site_custom_schema(): void
+    {
+        $html = view('components.schemas', [
+            'product' => ['title' => 'Boxes', 'schema' => null],
+            'settings' => ['schema' => '{"@type":"WebSite","name":"Site custom"}'],
+        ])->render();
+        preg_match('~<script type="application/ld\+json">\s*(.*?)\s*</script>~s', $html, $match);
+        $payload = json_decode($match[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('Boxes', $this->node($payload, 'Product')['name']);
+    }
+
     public function test_empty_short_description_does_not_use_meta_description(): void
     {
         $html = view('components.schemas', ['product' => ['title' => 'Boxes', 'description' => '', 'meta_description' => 'SEO description']])->render();
@@ -126,5 +173,30 @@ class ProductSchemaTest extends TestCase
         $product = $this->node(json_decode($match[1], true, 512, JSON_THROW_ON_ERROR), 'Product');
         $this->assertSame('', $product['description']);
         $this->assertArrayNotHasKey('sku', $product);
+    }
+
+    public function test_updated_template_uses_product_details_and_separate_shipping_destinations(): void
+    {
+        $product = $this->node($this->build([
+            'title' => 'Gift Boxes', 'schema_category' => 'Gift Packaging',
+            'dimensions' => '10 x 8 x 4', 'moq' => '100', 'box_style' => 'Tuck box',
+        ]), 'Product');
+        $this->assertSame('Gift Packaging', $product['category']);
+        $properties = array_column($product['additionalProperty'], 'value', 'name');
+        $this->assertSame('10 x 8 x 4', $properties['Dimensions (L x W x H)']);
+        $this->assertSame('100', $properties['Minimum Order Quantity']);
+        $this->assertSame('Tuck box', $properties['Box Style']);
+        $this->assertArrayNotHasKey('review', $product);
+        $this->assertCount(11, $product['offers']['shippingDetails']);
+        $this->assertSame('US', $product['offers']['shippingDetails'][0]['shippingDestination']['addressCountry']);
+    }
+
+    public function test_custom_product_review_is_preserved_without_copying_template_review(): void
+    {
+        $custom = ['@type' => 'Product', 'review' => [['@type' => 'Review', 'reviewBody' => 'Existing product review']]];
+        $product = $this->node($this->build(['title' => 'Boxes'], $custom), 'Product');
+        $this->assertCount(1, $product['review']);
+        $this->assertSame('Existing product review', $product['review'][0]['reviewBody']);
+        $this->assertArrayNotHasKey('category', $product);
     }
 }

@@ -310,13 +310,13 @@
                 </div>
                 <!-- Card 2 -->
                 <div class="tf-testimonial-card">
-                    <div class="tf-stars">★★★★<span class="gray">★</span></div>
-                    <p class="tf-quote">"Beautiful custom boxes that perfectly represent our brand. The foil stamping and matte finish give our products a luxury feel. Highly recommend for any beauty brand."</p>
+                    <div class="tf-stars">★★★★★</div>
+                    <p class="tf-quote">“The boxes were sturdy, have smooth closure and presented all the required branded elements exceptionally. Definitely going to order again.”</p>
                     <div class="tf-author-area">
-                        <div class="tf-author-initial">E</div>
+                        <div class="tf-author-initial">D</div>
                         <div class="tf-author-details">
-                            <span class="tf-author-name">Emily Rodriguez</span>
-                            <span class="tf-author-title">Gloom Cosmetics</span>
+                            <span class="tf-author-name">Daniel Carter</span>
+                            <span class="tf-author-title">Founder, North &amp; Vale</span>
                         </div>
                     </div>
                 </div>

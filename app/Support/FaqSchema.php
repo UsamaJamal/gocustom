@@ -34,7 +34,7 @@ class FaqSchema
         return '<script type="application/ld+json">' . "\n" . json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . "\n</script>";
     }
 
-    public static function separate(string $html, array $fallbackQuestions, string $pageUrl): string
+    public static function separate(string $html, array $fallbackQuestions, string $pageUrl, bool $preferPageFaqs = false): string
     {
         $faqs = [];
         $html = preg_replace_callback('~<script\b(?=[^>]*\btype\s*=\s*["\']application/ld\+json["\'])[^>]*>(.*?)</script\s*>~is', function ($match) use (&$faqs) {
@@ -46,6 +46,9 @@ class FaqSchema
             return $remaining === null ? '' : self::script($remaining);
         }, $html);
 
+        if ($preferPageFaqs) {
+            $faqs = [];
+        }
         if (!$faqs && $fallbackQuestions) {
             $faqs[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => $pageUrl . '#faq', 'mainEntity' => $fallbackQuestions];
         }

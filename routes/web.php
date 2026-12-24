@@ -474,6 +474,12 @@ Route::get('/{slug}', function ($slug) {
     }
     if ($product) {
         $productArr = (array) $product;
+        $productArr['schema_category'] = DB::table('admin_categories')
+            ->join('admin_category_product', 'admin_categories.id', '=', 'admin_category_product.category_id')
+            ->where('admin_category_product.product_id', $productArr['id'])
+            ->where('admin_categories.status', 'published')
+            ->orderBy('admin_categories.title')
+            ->value('admin_categories.title');
         $categories = DB::table('admin_categories')->get()->map(fn($r)=>(array)$r)->all();
         $faqs = [];
         $relatedProducts = [];

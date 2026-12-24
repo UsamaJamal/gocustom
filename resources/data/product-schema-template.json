@@ -43,8 +43,13 @@
       "@id": "https://gocustomboxes.com/#localbusiness",
       "name": "Go Custom Boxes",
       "url": "https://gocustomboxes.com/",
-      "description": "Go Custom Boxes provides custom packaging solutions for businesses.",
-      "image": "https://gocustomboxes.com/uploads/custom-medicine-boxes.webp",
+      "description": "Get custom boxes and packaging at wholesale prices. Create branded packaging with your logo, design, and colors. Premium printing, fast shipping, no minimums.",
+      "image": [
+        "https://gocustomboxes.com/uploads/custom-candy-boxes.webp",
+        "https://gocustomboxes.com/uploads/candy-box-packaging.webp",
+        "https://gocustomboxes.com/uploads/candy-box-wholesale.webp",
+        "https://gocustomboxes.com/uploads/customized-candy-boxes.webp"
+      ],
       "logo": "https://gocustomboxes.com/uploads/header-logo.svg",
       "telephone": "+1-773-945-5230",
       "email": "support@gocustomboxes.com",
@@ -133,7 +138,7 @@
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://gocustomboxes.com/medicine-boxes/#breadcrumb",
+      "@id": "https://gocustomboxes.com/candy-boxes/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -144,24 +149,24 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Custom Medicine Boxes",
-          "item": "https://gocustomboxes.com/medicine-boxes/"
+          "name": "Custom Candy Boxes",
+          "item": "https://gocustomboxes.com/candy-boxes/"
         }
       ]
     },
     {
       "@type": "WebPage",
-      "@id": "https://gocustomboxes.com/medicine-boxes/#webpage",
-      "url": "https://gocustomboxes.com/medicine-boxes/",
-      "name": "Custom Medicine Boxes",
+      "@id": "https://gocustomboxes.com/candy-boxes/#webpage",
+      "url": "https://gocustomboxes.com/candy-boxes/",
+      "name": "Custom Candy Boxes",
       "isPartOf": {
         "@id": "https://gocustomboxes.com/#website"
       },
       "breadcrumb": {
-        "@id": "https://gocustomboxes.com/medicine-boxes/#breadcrumb"
+        "@id": "https://gocustomboxes.com/candy-boxes/#breadcrumb"
       },
       "mainEntity": {
-        "@id": "https://gocustomboxes.com/medicine-boxes/#product"
+        "@id": "https://gocustomboxes.com/candy-boxes/#product"
       },
       "publisher": {
         "@id": "https://gocustomboxes.com/#organization"
@@ -179,10 +184,10 @@
         "GB",
         "AU",
         "NZ",
-        "AE",
+        "FI",
         "FR",
         "DK",
-        "FI",
+        "AE",
         "SE"
       ],
       "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
@@ -192,34 +197,100 @@
     },
     {
       "@type": "Product",
-      "@id": "https://gocustomboxes.com/medicine-boxes/#product",
-      "name": "Custom Medicine Boxes",
-      "url": "https://gocustomboxes.com/medicine-boxes/",
+      "@id": "https://gocustomboxes.com/candy-boxes/#product",
+      "name": "Custom Candy Boxes",
+      "url": "https://gocustomboxes.com/candy-boxes/",
       "image": [
-        "https://gocustomboxes.com/uploads/custom-medicine-boxes.webp",
-        "https://gocustomboxes.com/uploads/medicine-boxes.webp",
-        "https://gocustomboxes.com/uploads/custom-printed-medicine-boxes.webp",
-        "https://gocustomboxes.com/uploads/medicine-packaging-boxes.webp"
+        "https://gocustomboxes.com/uploads/custom-candy-boxes.webp",
+        "https://gocustomboxes.com/uploads/candy-box-packaging.webp",
+        "https://gocustomboxes.com/uploads/candy-box-wholesale.webp",
+        "https://gocustomboxes.com/uploads/customized-candy-boxes.webp"
       ],
-      "description": "Order custom medicine boxes for prescription, OTC, and medical products. Keep medications secure, maintain freshness, and meet all regulatory standards.",
+      "description": "The purpose of candy boxes is not only to hold the sweets but to keep them organized, protect their appearance, and provide your brand identity in the market. The right candy box meets all your requirements for protection and presentation. Go Custom Boxes provides you with custom candy boxes that you can customize in style and size according to your requirements. Our boxes are suitable for candy shops, retailers, event suppliers, and sweet businesses. Candy brands and companies can customize box structure, printed design, and protective features that match their brand. We offer food-grade materials that are FDA-approved and printed with odorless inks.",
       "brand": {
         "@type": "Brand",
         "name": "Go Custom Boxes"
       },
+      "category": "Custom Candy Packaging",
       "mainEntityOfPage": {
-        "@id": "https://gocustomboxes.com/medicine-boxes/#webpage"
+        "@id": "https://gocustomboxes.com/candy-boxes/#webpage"
       },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Dimensions (L x W x H)",
+          "value": "Custom Dimensions & Sizes"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Box Style",
+          "value": "Custom Style & Shape"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Minimum Order Quantity",
+          "value": "No MOQ"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Finishing Options",
+          "value": "Matte Coating, Gloss Coating, Soft-touch Lamination, Spot UV, Gold and Silver Foil Stamping, Embossing and Debossing"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Included Options",
+          "value": "Die Cutting, Gluing, Scoring, Perforation"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Proofing Options",
+          "value": "Flat View, 3D Mock-up, Physical Sampling on Request"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Production Turnaround",
+          "value": "8-10 Business Days; 4-6 Business Days for Rush Orders"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Shipping",
+          "value": "Free Shipping"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Custom Inserts",
+          "value": "Custom Inserts and Dividers"
+        }
+      ],
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": 4.8,
-        "reviewCount": 56,
+        "reviewCount": 50,
         "bestRating": 5,
         "worstRating": 1
       },
+      "review": [
+        {
+          "@type": "Review",
+          "name": "Customer Review for Custom Candy Boxes",
+          "author": {
+            "@type": "Person",
+            "name": "Amely Rieson"
+          },
+          "datePublished": "2026-12-16",
+          "reviewBody": "Custom boxes had an attractive printed design and professional presentation. The packaging helped our products look organized and appealing.",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 5,
+            "bestRating": 5,
+            "worstRating": 1
+          }
+        }
+      ],
       "offers": {
         "@type": "Offer",
-        "url": "https://gocustomboxes.com/medicine-boxes/",
-        "price": "0.07",
+        "url": "https://gocustomboxes.com/candy-boxes/",
+        "price": "0.08",
         "priceCurrency": "USD",
         "validFrom": "2026-12-16",
         "priceValidUntil": "2027-12-16",
@@ -231,89 +302,338 @@
         "priceSpecification": [
           {
             "@type": "UnitPriceSpecification",
-            "price": "0.13",
+            "price": "0.10",
             "priceCurrency": "USD",
             "priceType": "https://schema.org/StrikethroughPrice"
           },
           {
             "@type": "UnitPriceSpecification",
-            "price": "0.07",
+            "price": "0.08",
             "priceCurrency": "USD",
             "validFrom": "2026-12-16",
             "validThrough": "2027-12-16"
           }
         ],
-        "shippingDetails": {
-          "@type": "OfferShippingDetails",
-          "shippingRate": {
-            "@type": "MonetaryAmount",
-            "value": "0",
-            "currency": "USD"
-          },
-          "shippingDestination": [
-            {
+        "shippingDetails": [
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "US"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "AT"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "CA"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "GB"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "AU"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "NZ"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "FI"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "FR"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "DK"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "AE"
             },
-            {
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
               "@type": "DefinedRegion",
               "addressCountry": "SE"
             },
-            {
-              "@type": "DefinedRegion",
-              "addressCountry": "AT"
-            }
-          ],
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "handlingTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 1,
-              "maxValue": 2,
-              "unitCode": "DAY"
-            },
-            "transitTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 3,
-              "maxValue": 4,
-              "unitCode": "DAY"
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 4,
+                "unitCode": "DAY"
+              }
             }
           }
-        },
+        ],
         "hasMerchantReturnPolicy": {
-          "@id": "https://gocustomboxes.com/#merchant-return-policy"
+          "@type": "MerchantReturnPolicy",
+          "@id": "https://gocustomboxes.com/#merchant-return-policy",
+          "url": "https://gocustomboxes.com/return-policy/",
+          "applicableCountry": [
+            "US",
+            "AT",
+            "CA",
+            "GB",
+            "AU",
+            "NZ",
+            "FI",
+            "FR",
+            "DK",
+            "AE",
+            "SE"
+          ],
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 180,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
         }
       }
     }

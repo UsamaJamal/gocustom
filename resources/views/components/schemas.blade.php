@@ -101,21 +101,22 @@
         ->all();
 
     // Check if Custom Schema is provided in Admin (or view variable)
-    $schemaCustomRaw = $schemaProduct['schema']
-        ?? $schemaCategory['schema']
-        ?? $schemaBlog['schema']
-        ?? (($settings ?? [])['schema'] ?? null)
-        ?? ($schema ?? null);
+    $schemaCustomRaw = !empty($schemaProduct)
+        ? ($schemaProduct['schema'] ?? null)
+        : ($schemaCategory['schema']
+            ?? $schemaBlog['schema']
+            ?? (($settings ?? [])['schema'] ?? null)
+            ?? ($schema ?? null));
 
     // Ignore legacy dummy auto-generated seeder schema (ProductGroup) so new rich default schema loads
-    if (is_string($schemaCustomRaw) && str_contains($schemaCustomRaw, '"@type":"ProductGroup"')) {
+    if (empty($schemaProduct) && is_string($schemaCustomRaw) && str_contains($schemaCustomRaw, '"@type":"ProductGroup"')) {
         $schemaCustomRaw = null;
     }
 
     $hasCustomSchema = false;
     $customSchemaHtml = '';
 
-    if (!empty($schemaCustomRaw) && empty($schemaProduct)) {
+    if (!empty($schemaCustomRaw)) {
         if (is_array($schemaCustomRaw) && !empty($schemaCustomRaw)) {
             $customSchemaHtml = '<script type="application/ld+json">' . "\n" . json_encode(
                 $schemaCustomRaw,
@@ -442,4 +443,4 @@
         ? '<script type="application/ld+json">' . json_encode($finalDefaultPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>'
         : '');
 @endphp
-{!! \App\Support\FaqSchema::separate($schemaHtml, $schemaFaqEntities, $schemaPageUrl) !!}
+{!! \App\Support\FaqSchema::separate($schemaHtml, $schemaFaqEntities, $schemaPageUrl, $hasCustomSchema && !empty($schemaProduct)) !!}

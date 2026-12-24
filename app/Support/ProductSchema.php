@@ -130,7 +130,7 @@ class ProductSchema
                     $node['@id'] = $businessId;
                     $node['url'] = $root;
                     $node['logo'] = $root . 'uploads/header-logo.svg';
-                    $node['image'] = $images[0];
+                    $node['image'] = $images;
                     $node['parentOrganization']['@id'] = $orgId;
                     $node['department']['url'] = $root . 'contact-us/';
                     break;
@@ -160,7 +160,13 @@ class ProductSchema
                     break;
                 case 'Product':
                     // Retain additional product properties supplied in an existing custom schema.
+                    // The template's category and review belong to its candy-box example only.
+                    $shippingDetails = $node['offers']['shippingDetails'] ?? null;
+                    unset($node['category'], $node['review']);
                     $node = array_replace_recursive($existing, $node);
+                    if ($shippingDetails !== null) {
+                        $node['offers']['shippingDetails'] = $shippingDetails;
+                    }
                     $node['@id'] = $pageUrl . '#product';
                     $node['name'] = $title;
                     $node['url'] = $pageUrl;
@@ -168,6 +174,25 @@ class ProductSchema
                     $node['description'] = $description;
                     if (self::present($product['sku'] ?? null)) {
                         $node['sku'] = trim((string) $product['sku']);
+                    }
+                    if (self::present($product['schema_category'] ?? null)) {
+                        $node['category'] = trim((string) $product['schema_category']);
+                    }
+                    $propertyFields = [
+                        'Dimensions (L x W x H)' => 'dimensions',
+                        'Box Style' => 'box_style',
+                        'Minimum Order Quantity' => 'moq',
+                        'Finishing Options' => 'finishing',
+                        'Production Turnaround' => 'turnaround',
+                    ];
+                    if (isset($node['additionalProperty']) && is_array($node['additionalProperty'])) {
+                        foreach ($node['additionalProperty'] as &$property) {
+                            $field = $propertyFields[$property['name'] ?? ''] ?? null;
+                            if ($field && self::present($product[$field] ?? null)) {
+                                $property['value'] = trim(strip_tags((string) $product[$field]));
+                            }
+                        }
+                        unset($property);
                     }
                     $node['mainEntityOfPage']['@id'] = $pageUrl . '#webpage';
                     $node['aggregateRating']['ratingValue'] = $rating;
