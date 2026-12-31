@@ -143,7 +143,9 @@
         
         .hero-container {
             display: flex;
+            flex-wrap: wrap;
             gap: 1.5rem;
+            row-gap: 0;
             align-items: stretch;
         }
 
@@ -175,14 +177,12 @@
             max-height: none !important;
         }
 
-        .desktop-title-desc .desc-text a,
-        .mobile-title-desc .desc-text a {
+        .product-title-desc .desc-text a {
             color: #0056b3;
             text-decoration: underline;
         }
 
-        .desktop-title-desc .desc-text p,
-        .mobile-title-desc .desc-text p { margin: 0; }
+        .product-title-desc .desc-text p { margin: 0; }
 
         .hero-images {
             flex: 0 0 44%;
@@ -404,11 +404,12 @@
             margin-bottom: 0.75rem;
         }
 
-        .mobile-title-desc {
-            display: none;
+        .product-title-desc {
+            order: -1;
+            flex: 0 0 100%;
         }
 
-        .mobile-product-title {
+        .product-page-title {
             font-family: 'Open Sans', sans-serif;
             font-weight: 700;
             font-size: 2rem;
@@ -418,13 +419,23 @@
             margin-bottom: 0.625rem;
         }
 
+        .product-title-desc .desc-text {
+            color: #000;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 1.5625rem;
+            text-align: justify;
+        }
+
         @media (max-width: 61.9375rem) {
-            .desktop-title-desc {
-                display: none !important;
-            }
-            .mobile-title-desc {
-                display: block;
+            .product-title-desc {
+                order: 0;
+                flex: 0 0 auto;
                 margin-top: 0;
+            }
+            .product-title-desc .desc-text {
+                color: #333;
+                margin-bottom: 1.25rem;
             }
             .hero-container {
                 flex-direction: column;
@@ -437,7 +448,7 @@
         }
 
         @media (max-width: 48rem) {
-            .mobile-product-title {
+            .product-page-title {
                 font-size: 1.375rem !important;
                 line-height: 1.25;
             }
@@ -2176,13 +2187,6 @@
                 <strong>{{ $pTitle }}</strong>
             </div>
             
-            <div class="desktop-title-desc">
-                <h1 style="font-size: 2rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; margin-bottom: 0.625rem; color: #000; font-family: 'Open Sans', sans-serif;">{{ $pTitle }}</h1>
-                
-                <div class="desc-text" style="color: #000; font-size: 16px; line-height: 1.6; margin-bottom: 1.5625rem; text-align: justify;">
-                    {!! $descHtml !!}
-                </div>
-            </div>
         </div>
         <div class="container hero-container">
             @php
@@ -2240,9 +2244,9 @@
                 
             </div>
 
-            <div class="mobile-title-desc">
-                <div class="mobile-product-title">{{ $pTitle }}</div>
-                <div class="desc-text" style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 1.25rem; text-align: justify;">
+            <div class="product-title-desc">
+                <h1 class="product-page-title">{{ $pTitle }}</h1>
+                <div class="desc-text">
                     {!! $descHtml !!}
                 </div>
             </div>

@@ -246,7 +246,7 @@
         top: auto;
         bottom: auto;
         width: 100%;
-        height: 100%;
+        height: 22rem;
         max-height: 22rem;
         display: flex;
         justify-content: flex-end;
@@ -255,10 +255,12 @@
     }
 
     .hero-image-wrapper img {
-        width: auto;
+        position: absolute;
+        inset: 0;
+        width: 100%;
         max-width: 100%;
-        height: auto;
-        max-height: 22rem;
+        height: 100%;
+        max-height: none;
         border-radius: 1rem;
         box-shadow: none;
         background-color: transparent;
@@ -274,7 +276,7 @@
 
     .home-hero-wrapper .hero-image-wrapper img {
         max-width: 100%;
-        max-height: 23rem;
+        max-height: none;
         transform: none;
         transform-origin: center;
     }
@@ -286,7 +288,7 @@
 
         .category-page-hero .hero-image-wrapper img {
             max-width: 100%;
-            max-height: 22rem;
+            max-height: none;
         }
     }
 
@@ -302,7 +304,7 @@
 
         .home-hero-wrapper .hero-image-wrapper img {
             max-width: 100%;
-            max-height: 20rem;
+            max-height: none;
             transform: none;
         }
     }
@@ -314,7 +316,7 @@
         }
         .hero-image-wrapper img {
             max-width: 100%;
-            height: auto;
+            height: 100%;
         }
     }
 
@@ -391,26 +393,30 @@
             top: auto;
             bottom: auto;
             justify-content: center;
-            width: 100%;
+            width: min(100%, 18.9375rem);
             height: auto;
+            max-height: none;
+            aspect-ratio: 303 / 298;
+            margin-left: auto;
+            margin-right: auto;
             margin-top: 0;
         }
 
         .hero-image-wrapper img {
             width: 100%;
-            height: auto;
-            max-width: 18.9375rem;
-            max-height: 18.625rem;
-            aspect-ratio: auto;
+            height: 100%;
+            max-width: none;
+            max-height: none;
         }
 
         .home-hero-wrapper .hero-image-wrapper {
             right: auto;
-            width: 100%;
+            width: min(100%, 21rem);
+            aspect-ratio: 1 / 1;
         }
 
         .home-hero-wrapper .hero-image-wrapper img {
-            max-width: 21rem;
+            max-width: none;
             max-height: none;
             transform: none;
         }
